@@ -1,0 +1,13 @@
+const box = document.createElement('dialog'); box.className = 'zoom'; box.setAttribute('aria-label', 'Larger picture'); box.innerHTML = '<div class="zoom-in" tabindex="0"><img alt=""></div><form method="dialog"><span></span><button class="btn">Close</button></form>'; document.body.append(box);
+const big = box.querySelector('img'), pane = box.querySelector('.zoom-in'), tip = box.querySelector('span'); let near = false;
+const fit = () => { const w = big.naturalWidth, h = big.naturalHeight; if (!w) return 1; const f = Math.min(innerWidth * .94 / w, (innerHeight * .92 - 84) / h, 1.6); big.fit = [w * f, h * f]; return Math.min(3.2, Math.max(1, 1.15 / f)) };
+const size = (on, fx = .5, fy = .5) => { const k = fit(), can = k > 1.25; near = on && can; const s = near ? k : 1; big.style.width = big.fit[0] * s + 'px'; big.style.height = big.fit[1] * s + 'px'; big.style.cursor = can ? near ? 'zoom-out' : 'zoom-in' : ''; pane.style.width = Math.min(big.fit[0] * s, innerWidth * .94) + 'px'; tip.textContent = can ? near ? 'Drag to look around. Tap to step back.' : 'Tap the picture to come closer.' : ''; pane.scrollTo(big.offsetWidth * fx - pane.clientWidth / 2, big.offsetHeight * fy - pane.clientHeight / 2) };
+document.querySelectorAll('.die>img, [data-zoom]').forEach(im => { if (im.closest('a,button')) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'zoom-btn'; b.setAttribute('aria-label', 'See it larger: ' + im.alt); im.replaceWith(b); b.append(im); b.addEventListener('click', async () => { big.src = im.currentSrc || im.src; big.alt = im.alt; await big.decode().catch(() => { }); box.showModal(); size(false) }) });
+big.draggable = false; let grab, moved = false;
+box.addEventListener('pointerdown', () => moved = false, true);
+pane.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && near && !e.button) grab = [e.clientX, e.clientY, pane.scrollLeft, pane.scrollTop] });
+addEventListener('pointermove', e => { if (!grab) return; const x = e.clientX - grab[0], y = e.clientY - grab[1]; if (Math.hypot(x, y) > 5) moved = true; pane.scrollLeft = grab[2] - x; pane.scrollTop = grab[3] - y }); addEventListener('pointerup', () => grab = null);
+big.addEventListener('click', e => { if (moved) return; const r = big.getBoundingClientRect(); size(!near, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height) });
+pane.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); size(!near) } });
+addEventListener('resize', () => box.open && size(false));
+box.addEventListener('click', e => { if (e.target === box && !moved) box.close() });

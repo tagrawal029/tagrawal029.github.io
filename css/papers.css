@@ -1,0 +1,19 @@
+
+#papers{--sheet:#1d6f86;--text:#fffaf0;padding:80px var(--gut) 104px}
+.paper-in{width:min(100%,1180px);margin:0 auto}#papers.scene h2{margin:0 0 22px}
+.paper-sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,4vw,56px);align-items:center;margin:4px;padding:clamp(24px,3.4vw,48px);background:var(--white);color:var(--ink);box-shadow:0 4px 0 #1f130c,0 -4px 0 #1f130c,4px 0 0 #1f130c,-4px 0 0 #1f130c,12px 12px 0 rgb(31 19 12/.3)}
+.paper-sheet h3{font-size:clamp(24px,2.3vw,33px);line-height:1.15;letter-spacing:-.015em}.paper-sheet p{margin-top:14px}.paper-by{font-weight:600}
+.paper-state{display:inline-block;padding:4px 12px 5px;background:#ffe9b0;font-size:16px;font-weight:600}
+.paper-sheet .links{margin-top:10px}.paper-sheet figure{margin:0}.paper-sheet figure img{display:block;width:100%}.paper-sheet figcaption{margin-top:12px;font-size:16px;color:#5d4d47}
+@media(max-width:860px){.paper-sheet{grid-template-columns:minmax(0,1fr)}}
+
+.paper-lead{max-width:62ch;margin-bottom:30px;font-size:clamp(18px,1.5vw,21px)}
+.paper-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:4px}
+.paper-three article{display:flex;flex-direction:column;background:var(--white);color:var(--ink);box-shadow:0 4px 0 #1f130c,0 -4px 0 #1f130c,4px 0 0 #1f130c,-4px 0 0 #1f130c,12px 12px 0 rgb(31 19 12/.3)}
+.paper-three img{display:block;width:100%;height:auto;image-rendering:pixelated;border-bottom:4px solid #1f130c}
+.paper-three :is(h3,p){margin:16px 22px 0}.paper-three h3{font-size:21px;line-height:1.2;letter-spacing:-.01em}.paper-three p{font-size:17px}
+.paper-three .paper-state{margin:auto 22px 22px;transform:translateY(8px);align-self:flex-start}
+.paper-how{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.25fr);gap:14px clamp(24px,3.4vw,48px);margin:52px 4px 44px;align-items:start}
+.paper-how h3{font-size:26px;line-height:1.15}.paper-how p{font-size:17px}
+@media(max-width:1000px){.paper-three{grid-template-columns:minmax(0,1fr)}.paper-how{grid-template-columns:minmax(0,1fr)}.paper-three .paper-state{margin-top:16px;transform:none}}
+@media(min-width:620px) and (max-width:1000px){.paper-three article{display:grid;grid-template-columns:260px minmax(0,1fr);align-content:start}.paper-three img{grid-row:1/9;height:100%;object-fit:contain;background:#12303c;border-bottom:0;border-right:4px solid #1f130c}}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hallowand, Tanush Agrawal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Hallowand turns any phone into a motion controller for any web page. How our team of three made it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="../css/site.css"><link rel="stylesheet" href="../css/work.css"><link rel="stylesheet" href="../css/hallowand.css">
+<noscript><style>#band,.w-pic:has(#hold),.guide{display:none!important}</style></noscript>
+<link rel="stylesheet" href="../css/next.css"><link rel="icon" type="image/png" href="../icon.png">
+<link rel="canonical" href="https://tagrawal029.github.io/work/hallowand.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Hallowand, Tanush Agrawal"><meta property="og:description" content="Hallowand turns any phone into a motion controller for any web page. How our team of three made it."><meta property="og:url" content="https://tagrawal029.github.io/work/hallowand.html"><meta property="og:image" content="https://tagrawal029.github.io/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="paper" style="--sheet:#2c2350;--text:#fff3dc">
+<a class="skip" href="#main">Skip to the story</a>
+<header class="top"><a href="../index.html">Tanush Agrawal</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="../art-music-sports.html">Art, Music &amp; Sports</a><a href="#contact">Contact</a></nav></header>
+<main class="w" id="main">
+  <div class="w-head">
+    <div><h1><img style="--w:236" width="236" height="37" src="../art/hallowand/title.webp" alt="Hallowand"></h1>
+      <p class="say">A kit that turns any phone into a motion controller for any web page, game or app.</p>
+      <ul class="links"><li><a href="https://hallowand.vercel.app">Try it</a></li><li><a href="https://hallowand.vercel.app/kit/workshop/">Build your own controller</a></li></ul></div>
+    <dl class="facts"><div><dt>When</dt><dd>December 2026</dd></div><div><dt>Team</dt><dd>Three people</dd></div><div><dt>My part</dt><dd>The phone page, pairing, the screens of both apps, and the Workshop</dd></div><div><dt>Built with</dt><dd>TypeScript, Vite, three.js, WebRTC, PeerJS</dd></div></dl>
+  </div>
+
+  <figure class="w-pic full hallowand-hero"><img class="hallowand-peek" src="../art/hallowand/look2.webp" alt="" width="60" height="54"><div class="die"><img src="../art/hallowand/shot-race.webp" alt="Last Ride: a coffin kart on a night road lined with carved pumpkins, two soul boost flames behind it, 116 km/h" width="1400" height="788"></div><figcaption>Last Ride, the real kart race. The race on my homepage is an illustration of it.</figcaption></figure>
+
+  <div class="w-row"><div class="w-text"><h2>Why a phone</h2><p>A phone has motion sensors and a touchscreen, which is most of what a game controller needs. Websites almost never use them.</p><p>With Hallowand the page shows a QR code. You scan it with your normal camera, and tilting, pointing, shaking and tapping the phone reach the page over WebRTC. There is no app to install and no account.</p></div>
+    <figure class="w-pic"><div class="die"><img src="../art/hallowand/shot-pad.webp" alt="The phone held sideways during a race: a brake pad with a gravestone on the left, place, lap and speed in the middle, a gas pad with a flame on the right" width="1000" height="462" loading="lazy"></div><figcaption>What the phone shows during a race. You turn it like a steering wheel and shake it for a soul boost.</figcaption></figure></div>
+
+  <figure class="hallowand-band" id="band"><canvas role="img" aria-label="Two hands turn a phone at night. Dots run from the phone across the sky to a coffin kart, and the kart steers the same way."></canvas><p class="hallowand-sent" aria-hidden="true">tilt 0.00</p><figcaption>The phone sends how it is moving and what you press. The page decides what that does. In Last Ride, tilt steers the kart. (An illustration. Move across it to turn the phone.)</figcaption></figure>
+
+  <div class="w-row"><div class="w-text wide"><h2>Two apps, to prove it is a kit</h2><p>One app could have been a trick. So we built two that have nothing in common: Last Ride is a Halloween kart race against seven rivals. Clicker is a remote for presentations. You drop in a PDF and the phone becomes a laser pointer, a slide clicker and your speaker notes.</p></div><div class="guide hallowand-side" data-guide="happy"><div class="bubble">No phone nearby? The site has a pretend one. We call it the ghost phone.</div></div></div>
+  <div class="hallowand-pair"><figure><div class="die"><img src="../art/hallowand/shot-clicker.webp" alt="A slide that says: A projector, a laptop, and no clicker. The last word is circled in green ink from the phone." width="1200" height="750" loading="lazy"></div><figcaption>Clicker on the laptop. Ink like that green circle is drawn with the phone.</figcaption></figure><figure><div class="die"><img src="../art/hallowand/shot-padclicker.webp" alt="Clicker on the phone: slide number, time, speaker notes, and buttons for back, next, ink and spotlight" width="462" height="1000" loading="lazy"></div><figcaption>Clicker on the phone.</figcaption></figure></div>
+
+  <div class="w-row" style="align-items:start"><div class="w-text"><h2>What I did</h2><ul><li>The page your phone opens, and the pairing screen with the QR code.</li><li>A pretend phone for people without one nearby. The site calls it a ghost phone.</li><li>The race itself: rivals, places, the soul boost, the 3D world and karts, the music.</li><li>The presenter screen in Clicker.</li><li>The Workshop, and a version of the kit that works when you paste it into any HTML page.</li></ul></div>
+    <div class="w-text"><h2>What the team did</h2><p>Teammates wrote the parts everything else stands on: the messages between phone and page, the connection, the sensor maths and the first game logic. They also did the automatic checks on GitHub, most of the docs and the final landing page design.</p><p>We wrote down how the kit should behave before building, then split it into issues so several AI coding agents could work side by side without editing the same files.</p></div></div>
+
+  <div class="w-row"><figure class="w-pic full"><div class="die"><img src="../art/hallowand/shot-workshop.webp" alt="The Workshop: design options on the left, a preview phone in the middle, and live tilt, shake and button readings on the right" width="1280" height="720" loading="lazy"></div><figcaption>The Workshop. Pick the motions and buttons on the left, try them on the preview phone, copy the code on the right.</figcaption></figure></div>
+
+  <div class="w-row start"><div class="w-text"><h2>The phone that was tilted while standing still</h2><p>In the Workshop, a pretend hand holds the preview phone. If your controller points at things, the hand holds it flat like a TV remote. If not, it holds it upright like a wheel.</p><p>The bug: switch from one to the other and the steering could sit at 1.00 or -1.00, steering all the way to one side, with nobody touching it. It depended on the order of your clicks. The hand had moved, but the kit still measured from the old way of holding it.</p><p>The fix was to take a new zero after the hold changes. Not right away, because a reading from the old hold may still be on its way. It waits three frames first.</p>
+      <pre class="hallowand-code" tabindex="0" aria-label="Code from the fix"><i>/**
+ * Frames to let pass after the hold changes.
+ * A frame from the old hold may still be on
+ * its way, and it must not become the
+ * neutral pose.
+ */</i>
+export const <b>SETTLE_FRAMES</b> = 3;</pre><figcaption>The real line from the fix, in kit/src/workshop/hold.ts.</figcaption></div>
+    <div class="w-pic"><div class="hallowand-panel" id="hold" role="group" aria-label="An illustration of the bug you can try">
+      <div class="hallowand-view" aria-hidden="true"><img style="--n:144" src="../art/hallowand/holdWheel.webp" alt="" width="144" height="68" data-hold="wheel"><img style="--n:52" src="../art/hallowand/holdRemote.webp" alt="" width="52" height="68" data-hold="remote" hidden></div>
+      <div class="hallowand-ctl"><div class="hallowand-row"><button class="btn" type="button" data-change>Change the hold</button><div class="hallowand-pick" role="group" aria-label="Which version"><button type="button" aria-pressed="true" data-fix="0">Before the fix</button><button type="button" aria-pressed="false" data-fix="1">After</button></div></div>
+        <div class="hallowand-dial"><span>steer</span><i aria-hidden="true"><b></b></i><span data-steer>0.00</span></div>
+        <p class="hallowand-wait"><u></u><u></u><u></u><span>frames waited</span></p>
+        <div class="guide" data-guide="idle"><div class="bubble" aria-live="polite" data-tell>Nobody is turning this phone. Change the hold and watch the steering.</div></div></div></div>
+      <figcaption>An illustration of the bug, slowed down so you can see the three frames.</figcaption></div></div>
+
+  <div class="w-row"><div class="w-text wide"><h2>What could come next</h2><p>Right now one phone pairs with one screen. Our list has several phones on one screen for party games and classroom voting, more gestures, and using a phone as a large, steady pointer for people who find a mouse hard to use.</p></div><div class="hallowand-crowd" aria-hidden="true"><img src="../art/hallowand/cheer1.webp" alt="" width="60" height="54"><img src="../art/hallowand/cheer2.webp" alt="" width="60" height="54"><img src="../art/hallowand/cheer3.webp" alt="" width="60" height="54"></div></div>
+</main>
+<nav class="next-way" aria-label="More projects"><div class="next-back"><a href="../index.html#hackathons">Back to the hackathon projects</a></div><a class="next-scene" href="elevate.html" style="--h:216;--n:16;--x:110;--all:150;--fit:260" data-hold="0:4 1:3 2:3 3:3"><span class="next-plate"><span>Next</span><b>Elevate Tutoring</b><span>Every line of working lifts the student, until they throw a toy plane from the roof.</span><i></i></span><span class="next-view"><span><img src="../art/next/elevate.webp" alt="A student stands on lines of math that lift them to the roof, and a toy plane they throw draws a parabola." width="480" height="3456" loading="lazy" decoding="async"></span></span></a></nav>
+<footer class="foot foot-px sheet paper" id="contact"><div class="foot-in"><div><p>Always happy to talk about building products, startups, or your next hackathon idea. Feel free to reach out!</p><ul class="links"><li><a class="btn" href="mailto:ta26385@my.utexas.edu">ta26385@my.utexas.edu</a></li><li><a class="btn" href="https://www.linkedin.com/in/tanush-agrawal-353058292">LinkedIn</a></li><li><a class="btn" href="https://github.com/tagrawal029">GitHub</a></li></ul></div><div class="foot-pic" aria-hidden="true"><i class="f-star"></i><i class="f-moon"></i><i class="f-letter"></i><i class="f-box"></i><i class="f-flag"></i><i class="f-me"></i></div></div><div class="foot-ground" aria-hidden="true"></div></footer>
+<script type="module">import { cutEdge } from '../js/paper.js'; cutEdge(document.querySelector('.foot'), 5);</script>
+<script type="module" src="../js/hallowand-story.js"></script>
+<script type="module" src="../js/zoom.js"></script>
+<script type="module" src="../js/next.js"></script>
+</body></html>

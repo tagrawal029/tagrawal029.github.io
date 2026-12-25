@@ -1,0 +1,50 @@
+.kit-recorder {
+  --_bg: var(--k-bg, #fff); --_ink: var(--k-ink, #17191e); --_muted: var(--k-muted, #5b616c); --_line: var(--k-line, #d8dbe0); --_accent: var(--k-accent, #1d56c9); --_panel: var(--k-panel, #f4f5f7);
+  --_ok: var(--k-ok, #1e7145); --_bad: var(--k-bad, #b3261e);
+  container: kit-recorder / inline-size; font-family: var(--k-font, inherit); color: var(--_ink); min-width: 0;
+}
+.kit-recorder *, .kit-recorder *::before { box-sizing: border-box; }
+.kit-recorder button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.kit-recorder button:focus-visible { outline: 2px solid var(--_accent); outline-offset: 2px; }
+.kit-recorder h3 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 620; }
+.kit-recorder p { margin: 0; }
+.kit-recorder-say { min-height: 74px; } .kit-recorder-detail { margin-top: 3px !important; font-size: 15px; line-height: 1.5; color: var(--_muted); max-width: 60ch; }
+.kit-recorder-screen { position: relative; margin-top: 12px; background: var(--_panel); padding: 10px 14px; transition: background-color .12s; }
+.kit-recorder-plot { display: block; width: 100%; height: 210px; overflow: visible; transition: opacity .12s; }
+.kit-recorder-plot text { font-size: 15px; fill: var(--_muted); } .kit-recorder-plot g line { stroke: var(--_line); }
+.kit-recorder-line { fill: none; stroke: var(--_ink); stroke-width: 4; shape-rendering: crispEdges; vector-effect: non-scaling-stroke; } .kit-recorder-dot { fill: var(--_ink); stroke: var(--_panel); stroke-width: 2; }
+.kit-recorder-brake { fill: color-mix(in srgb, var(--_ink) 9%, transparent); } .kit-recorder-hit { stroke: var(--_bad); stroke-width: 1.5; }
+.is-dark .kit-recorder-screen { background: #17191e; } .is-dark .kit-recorder-plot { opacity: .16; filter: invert(1); }
+.kit-recorder-writes { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.kit-recorder-writes li { display: grid; font-size: 15.5px; line-height: 1.45; color: var(--_muted); align-content: start; }
+.kit-recorder-writes strong { color: var(--_ink); font-weight: 600; margin-top: 8px; }
+.kit-recorder-track { height: 12px; background: var(--_line); overflow: hidden; }
+.kit-recorder-track i { display: block; height: 100%; background: var(--_accent); transform: scaleX(0); transform-origin: 0 0; }
+[data-state=sealed] .kit-recorder-track i { background: var(--_ok); } [data-state=lost] .kit-recorder-track i { background: var(--_bad); }
+.kit-recorder-state { font-weight: 550; } [data-state=sealed] .kit-recorder-state { color: var(--_ok); } [data-state=lost] .kit-recorder-state { color: var(--_bad); } [data-state=writing] .kit-recorder-state { color: var(--_accent); }
+.kit-recorder .kit-recorder-main { margin-top: 18px; min-height: 48px; width: 100%; background: #ffd23f; color: #1f130c; font-size: 17px; font-weight: 700; transition: background-color .16s, transform .1s; }
+.kit-recorder .kit-recorder-main { box-shadow: 0 0 0 4px #1f130c, inset 0 -5px 0 #d98a0c; }
+.kit-recorder-main:active { transform: translateY(1px); } .kit-recorder .kit-recorder-main[aria-disabled=true] { background: #d9cfb8; cursor: default; }
+.kit-recorder-verdict { margin-top: 3px !important; min-height: 3em; font-size: 15px; line-height: 1.5; color: var(--_ok); max-width: 52ch; } .is-broken .kit-recorder-verdict { color: var(--_bad); }
+.kit-recorder-head { text-align: right; font-size: 15px; color: var(--_muted); min-width: 156px; margin-top: 6px !important; }
+.kit-recorder-chain { list-style: none; margin: 0; padding: 0; }
+.kit-recorder-chain li { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 16px; padding: 9px 0 9px 28px; }
+.kit-recorder-chain li::before { content: ""; position: absolute; left: 2px; top: 22px; width: 13px; height: 13px; border: 2px solid var(--_ok); background: var(--_ok); box-shadow: inset 0 0 0 2px var(--_bg); }
+.kit-recorder-chain li:not(:last-child)::after { content: ""; position: absolute; left: 7.5px; top: 37px; bottom: -20px; width: 2px; background: var(--_ok); }
+.kit-recorder-chain li[data-state=changed]::before { border-color: var(--_bad); background: var(--_bad); } .kit-recorder-chain li[data-state=after]::before { border-color: var(--_bad); background: var(--_bg); }
+.kit-recorder-chain li:is([data-state=changed], [data-state=after])::after { background: repeating-linear-gradient(var(--_bad) 0 4px, transparent 4px 9px); }
+.kit-recorder-chain li.is-empty { min-height: 68px; align-content: center; } .kit-recorder-chain li.is-empty::before { border: 2px dashed var(--_muted); background: none; } .kit-recorder-chain li.is-empty::after, .kit-recorder-chain li:has(+ .is-empty)::after { display: none; } .kit-recorder-chain li.is-empty b { color: var(--_muted); }
+.kit-recorder-chain b { font-size: 16px; font-weight: 600; }
+.kit-recorder-value { display: contents; font-size: 15px; } .kit-recorder-value > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.kit-recorder-step { grid-row: 1 / 3; grid-column: 2; display: flex; align-items: center; border: 3px solid var(--_ink); }
+.kit-recorder-step button { width: 44px; height: 44px; font-size: 20px; line-height: 1; } .kit-recorder-step output { min-width: 4.4em; text-align: center; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+[data-state=changed] .kit-recorder-step { border-color: var(--_bad); } .kit-recorder-chain [data-state=changed] output { color: var(--_bad); }
+.kit-recorder-seal { grid-column: 1; font-size: 15px; line-height: 1.4; color: var(--_muted); font-variant-numeric: tabular-nums; } li:is([data-state=changed], [data-state=after]) .kit-recorder-seal { color: var(--_bad); }
+.kit-recorder .kit-recorder-undo { min-height: 44px; margin-left: 28px; font-size: 15px; font-weight: 550; text-decoration: underline; text-decoration-color: var(--_line); text-underline-offset: 4px; }
+.kit-recorder .kit-recorder-undo[hidden] { display: block; visibility: hidden; }
+.kit-recorder-fine { font-size: 15px; line-height: 1.5; color: var(--_muted); margin-top: 18px !important; max-width: 82ch; }
+@media (hover: hover) { .kit-recorder-main:hover:not([aria-disabled=true]) { background: #ffe58a; } .kit-recorder-step button:hover { background: var(--_panel); } .kit-recorder-undo:hover { text-decoration-color: currentColor; } }
+@container kit-recorder (min-width: 820px) { .kit-recorder-car { float: left; width: 55%; } .kit-recorder-disk { margin-left: 60%; min-height: 440px; } .kit-recorder-fine { clear: both; padding-top: 4px; } }
+@container kit-recorder (max-width: 819px) { .kit-recorder-disk { margin-top: 26px; } .kit-recorder .kit-recorder-undo[hidden] { display: none; } .kit-recorder-say { min-height: 96px; } }
+@container kit-recorder (max-width: 420px) { .kit-recorder-chain b { font-size: 15px; } .kit-recorder-chain li { column-gap: 8px; padding-left: 24px; } .kit-recorder-step output { min-width: 3.9em; font-size: 15.5px; } .kit-recorder-step button { width: 44px; } }
+@media (prefers-reduced-motion: reduce) { .kit-recorder * { transition: none !important; } }

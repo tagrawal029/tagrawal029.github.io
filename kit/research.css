@@ -1,0 +1,30 @@
+
+.kit-research{--_paper:var(--k-bg,#fffaf0);--_ink:var(--k-ink,#231a1c);--_line:#1f130c;--_on:var(--k-accent,#f2a71b);color:var(--k-text,inherit);min-width:0;font-size:17px}
+.kit-research *{box-sizing:border-box}
+.kit-research button,.kit-research select{font:600 16px/1.25 var(--body,inherit);min-height:44px;color:var(--_ink);background:var(--_paper);border:0;padding:8px 14px;margin:4px;cursor:pointer;text-align:left;border-radius:0;box-shadow:0 4px 0 var(--_line),0 -4px 0 var(--_line),4px 0 0 var(--_line),-4px 0 0 var(--_line);touch-action:manipulation}
+.kit-research button:hover{background:#ffe9b0}.kit-research button:active{transform:translateY(4px)}
+.kit-research :is(button,select):focus-visible{outline:4px solid var(--_ink);outline-offset:-7px}
+.kit-research button[aria-pressed=true]{background:var(--_on)}
+.kit-research-bar{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;margin-bottom:22px}
+.kit-research-steps{display:flex;flex-wrap:wrap;gap:12px}
+.kit-research .kit-research-play{background:var(--_on);min-width:14em;text-align:center}
+.kit-research-map{position:relative;overflow:clip;background:#171a45;margin:4px;box-shadow:0 0 0 4px var(--_line),8px 8px 0 4px rgb(0 0 0/.28)}
+.kit-research-map canvas{display:block;image-rendering:pixelated;touch-action:manipulation}
+.kit-research-tag{position:absolute;left:0;top:0;width:max-content;max-width:calc(100% - 12px);pointer-events:none;background:var(--_paper);color:var(--_ink);font-weight:600;font-size:16px;line-height:1.25;padding:5px 10px;box-shadow:0 4px 0 var(--_line),0 -4px 0 var(--_line),4px 0 0 var(--_line),-4px 0 0 var(--_line)}.kit-research-tag[hidden]{display:none}
+.kit-research-name{display:none;position:absolute;pointer-events:none;font-weight:500;font-size:15px;line-height:17px;color:var(--_ink);text-align:center;align-content:center;white-space:nowrap}.is-big .kit-research-name{display:block}.kit-research-name.off{color:#aeb4f2}
+.kit-research-panel{margin-top:30px;min-height:120px}
+.kit-research-panel h3{margin:0;font-size:clamp(22px,2vw,28px);line-height:1.15;letter-spacing:-.01em;outline:0}.kit-research-panel p{margin:8px 0 0;max-width:44em}
+.kit-research-panel h4{margin:0 0 8px;font-size:17px;font-weight:600}
+.kit-research-panel.is-block{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);gap:24px 40px;align-items:start}
+.is-block .kit-research-about{background:var(--_paper);color:var(--_ink);padding:20px 22px;margin:4px;box-shadow:0 4px 0 var(--_line),0 -4px 0 var(--_line),4px 0 0 var(--_line),-4px 0 0 var(--_line),8px 8px 0 4px rgb(0 0 0/.28)}
+.kit-research-links>div{display:flex;flex-wrap:wrap;gap:10px 12px}
+
+.kit-research-tools{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;background:#2f3488;margin:4px 4px 8px;padding:12px;box-shadow:0 0 0 4px var(--_line),8px 8px 0 4px rgb(0 0 0/.28)}
+.kit-research-jump{position:relative;min-width:0}.kit-research-jump select{-webkit-appearance:none;appearance:none;display:block;width:21em;max-width:calc(100% - 8px);padding-right:58px;text-overflow:ellipsis}.kit-research select:hover{background:#ffe9b0}
+.kit-research select option{background:#fffaf0;color:#231a1c}
+.kit-research-jump::after{content:"";position:absolute;right:20px;top:50%;width:20px;height:12px;margin-top:-5px;pointer-events:none;background:var(--_line);clip-path:polygon(0 0,100% 0,100% 4px,16px 4px,16px 8px,12px 8px,12px 12px,8px 12px,8px 8px,4px 8px,4px 4px,0 4px)}
+.kit-research-jump::before{content:"";position:absolute;right:48px;top:4px;bottom:4px;width:4px;background:var(--_line);pointer-events:none}
+.kit-research .kit-research-all{min-width:12em;text-align:center}
+@media(max-width:760px){.kit-research-panel.is-block{grid-template-columns:minmax(0,1fr)}.is-block .kit-research-about{order:-1}.kit-research-steps{display:grid;grid-template-columns:1fr 1fr;width:100%}.kit-research .kit-research-play{width:calc(100% - 8px)}.kit-research-panel{min-height:170px}.kit-research-jump,.kit-research .kit-research-all{width:100%}.kit-research-jump select,.kit-research .kit-research-all{width:calc(100% - 8px)}}
+
+.kit-research-more{margin-top:20px}.kit-research-more summary{cursor:pointer;width:max-content;max-width:100%;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:.25em}.kit-research-more>.kit-research-steps{margin:10px 0 18px}

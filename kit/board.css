@@ -1,0 +1,37 @@
+
+.kit-board { --_bg: var(--k-bg, #fffaf0); --_ink: var(--k-ink, #231a1c); --_muted: var(--k-muted, #5d5348); --_accent: var(--k-accent, #b8401f); --_edge: #1f130c; container: kit-board / inline-size; font-family: var(--k-font, inherit); color: var(--_ink); min-width: 0; }
+.kit-board *, .kit-board *::before { box-sizing: border-box; }
+.kit-board canvas { display: block; image-rendering: pixelated; }
+.kit-board button { font: inherit; color: inherit; border: 0; border-radius: 0; cursor: pointer; background: var(--_bg); box-shadow: inset 0 0 0 3px var(--_edge), inset 0 -7px 0 #e6d8bd; -webkit-tap-highlight-color: transparent; touch-action: manipulation; min-height: 48px; padding: 4px 10px 8px; font-size: 16px; font-weight: 600; }
+.kit-board :is(button, input):focus-visible { outline: 4px solid var(--_accent); outline-offset: 2px; border-radius: 0; }
+.kit-board button:is([aria-checked="true"], [aria-pressed="true"]) { background: #ffc02e; box-shadow: inset 0 0 0 3px var(--_edge), inset 0 7px 0 #d9930f; padding: 8px 10px 4px; }
+.kit-board h3 { margin: 0 0 10px; font-size: 21px; line-height: 1.25; font-weight: 700; }
+.kit-board-fig { margin: 0; }
+.kit-board-card { position: relative; min-height: 200px; box-shadow: 0 0 0 4px var(--_edge); margin: 4px auto; }
+.kit-board-stage { padding: 0 4px; }
+.kit-board-cv.is-back, .kit-board-svg.is-back { transform: scaleX(-1); }
+.kit-board-svg { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.kit-board-svg line { stroke: transparent; stroke-linecap: round; } .kit-board-svg circle { fill: transparent; }
+.kit-board-tags span { position: absolute; transform: translate(-50%, -50%); padding: 2px 6px; background: #0d3a28; color: #fffaf0; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; pointer-events: none; }
+.kit-board-tags[hidden] { display: none; }
+.kit-board-under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-top: 14px; }
+.kit-board-legend, .kit-board-cap { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; font-size: 16px; color: var(--_ink); }
+.kit-board-cap { justify-content: space-between; margin: 12px 0 8px; } .kit-board-cap b { font-weight: 600; }
+.kit-board :is(.kit-board-legend, .kit-board-cap) span { display: inline-flex; align-items: center; gap: 8px; }
+.kit-board :is(.kit-board-legend, .kit-board-cap) i { width: 20px; height: 12px; border: 3px solid var(--_edge); background: #ffd23a; } .kit-board-legend .is-b i, .kit-board-cap .is-tri i { background: #7fe3ff; } .kit-board-cap .is-out i { background: #ff8a4c; }
+.kit-board figcaption { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--_muted); }
+.kit-board-nets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.kit-board-nets[hidden] { display: none; } .kit-board-rest { margin-top: 6px; }
+.kit-board .kit-board-more { margin-top: 6px; box-shadow: none; background: none; text-decoration: underline; text-underline-offset: .25em; padding: 4px 6px; }
+.kit-board-say { margin: 14px 0 0; font-size: 18px; line-height: 1.45; min-height: 4.35em; max-width: 46ch; }
+.kit-board-scope { margin-top: 18px; }
+.kit-board-ctl { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px 24px; margin-top: 14px; }
+.kit-board-ctl label { display: block; font-size: 17px; font-weight: 600; } .kit-board-ctl output { }
+.kit-board-freq { display: flex; gap: 6px; }
+.kit-board-read { margin: 12px 0 0; font-size: 16px; line-height: 1.5; } .kit-board-fine { margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: var(--_muted); }
+@media (hover: hover) { .kit-board button:not([aria-checked="true"], [aria-pressed="true"]):hover { background: #ffe9b0; } }
+@container kit-board (min-width: 820px) { .kit-board-fig { float: left; width: 53%; } .kit-board-col { margin-left: 57%; } .kit-board-col::after { content: ""; display: block; clear: both; } }
+@container kit-board (max-width: 819px) { .kit-board-col { margin-top: 28px; } }
+@container kit-board (max-width: 420px) { .kit-board-nets { grid-template-columns: 1fr 1fr; } .kit-board-tags span { font-size: 13px; padding: 1px 4px; } .kit-board-ctl { grid-template-columns: 1fr; } }
+
+@media (max-width: 860px) { .kit-board { display: flex; flex-direction: column; } .kit-board-fig, .kit-board-col { display: contents; } .kit-board-stage { order: 0; } .kit-board-probe { order: 1; margin-top: 14px; } .kit-board-under { order: 2; } .kit-board figcaption { order: 3; } .kit-board-scope { order: 4; margin-top: 28px; } }

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Odyssey Dojo, Tanush Agrawal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="How we made Odyssey Dojo, a browser fighting game that teaches self-defense basics with your body as the controller.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="../css/site.css"><link rel="stylesheet" href="../css/work.css"><link rel="stylesheet" href="../css/dojo-story.css">
+<noscript><style>.beats,.jab-grid,.jab-note,.jab .w-text p:last-child,.fight-grid,.guide{display:none!important}</style></noscript>
+<link rel="stylesheet" href="../css/next.css"><link rel="icon" type="image/png" href="../icon.png">
+<link rel="canonical" href="https://tagrawal029.github.io/work/odyssey-dojo.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Odyssey Dojo, Tanush Agrawal"><meta property="og:description" content="How we made Odyssey Dojo, a browser fighting game that teaches self-defense basics with your body as the controller."><meta property="og:url" content="https://tagrawal029.github.io/work/odyssey-dojo.html"><meta property="og:image" content="https://tagrawal029.github.io/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="paper" style="--sheet:#4a2450;--text:#fff3dc">
+<a class="skip" href="#main">Skip to the story</a>
+<header class="top"><a href="../index.html">Tanush Agrawal</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="../art-music-sports.html">Art, Music &amp; Sports</a><a href="#contact">Contact</a></nav></header>
+
+<main class="w" id="main">
+  <header class="w-head">
+    <div>
+      <h1><img style="--w:190" width="190" height="37" src="../art/dojo/title.webp" alt="Odyssey"> <img style="--w:103" width="103" height="37" src="../art/dojo/title2.webp" alt="Dojo"></h1>
+      <p class="say">A browser fighting game that teaches self-defense basics with your body as the controller. Your webcam watches you block, duck, dodge and strike your way through six stops of the Odyssey.</p>
+      <ul class="links"><li><a href="https://odysseydojo.club">Play it</a></li><li><a href="https://github.com/tagrawal029/odyssey-dojo">Read the code</a></li><li><a href="https://devpost.com/software/oddysey-fighter">Devpost</a></li></ul>
+    </div>
+    <dl class="facts">
+      <div><dt>What I built</dt><dd>The Training Dojo, the browser side of online rooms, and tests that play every stop in a real browser</dd></div>
+      <div><dt>Where</dt><dd>HackUTA 2026, November 14 to 15</dd></div>
+      <div><dt>Team</dt><dd>Four people</dd></div>
+      <div><dt>Prize</dt><dd>Winner, MLH Best Use of Tiger Data</dd></div>
+      <div><dt>In the repo</dt><dd>My 158 commits and 102 merged pull requests, made with AI coding agents</dd></div>
+    </dl>
+  </header>
+
+  <figure class="w-pic full">
+    <div class="die"><img src="../art/dojo-story/shot-dodge.webp" width="1600" height="864" alt="The game: a small armored hero faces Polyphemus, a one-eyed giant, in a cave at sunset. A card on the right says Dodge right, club swing incoming."></div>
+    <figcaption>Polyphemus is about to swing. The card says what to do, and you do it, standing in your own room.</figcaption>
+  </figure>
+
+  <section class="w-row">
+    <div class="w-text">
+      <h2>Why a fighting game</h2>
+      <p>A self-defense class takes money, a schedule and the nerve to walk in. A laptop already has a camera. Dance games teach you by showing a figure and scoring your copy of it, and we wanted that for a guard, a duck and a jab.</p>
+      <p>The hackathon's theme was Homer's Odyssey. Odysseus doesn't get home by being the strongest. He gets past each monster by knowing what it will do and having one answer ready, and that's what self-defense is too.</p>
+      <p>So every fight has two beats. The monster winds up and you defend. Then a weak spot opens and you strike. Athena, the coach, calls out each move, and each one comes with a line on what it's for in real life.</p>
+    </div>
+    <figure class="w-pic dojo-pair">
+      <div class="die one"><img loading="lazy" src="../art/dojo-story/shot-circe.webp" width="1440" height="778" alt="The hero throws a strike at Circe outside her columned hall, with her lions and wolves watching."></div>
+      <div class="die two"><img loading="lazy" src="../art/dojo-story/shot-charybdis.webp" width="1440" height="778" alt="The hero on a wooden dock in front of Charybdis, a whirlpool with teeth. The card says Cross."></div>
+      <figcaption>Circe and Charybdis, the second and fifth stops, in earlier versions of the game.</figcaption>
+    </figure>
+  </section>
+
+  <figure class="beats" aria-label="The two beats of every fight">
+    <canvas class="beats-px" role="img" aria-label="Your two gloves face Polyphemus in his cave at sunset."></canvas>
+    <div class="beats-ui"><button class="btn" type="button" data-beat="0" aria-pressed="false">1. He winds up. You defend.</button><button class="btn" type="button" data-beat="1" aria-pressed="false">2. A weak spot opens. You strike.</button></div>
+    <figcaption>The two beats, drawn in pixels. In the real game your own arms are the gloves.</figcaption>
+  </figure>
+
+  <section class="w-row jab" aria-labelledby="jab-h">
+    <div class="w-text wide">
+      <h2 id="jab-h">How it knows you threw a jab</h2>
+      <p>In every webcam frame, MediaPipe finds 33 points on your body. Each of the 34 moves has its own detector that reads those points, and it measures you in your own shoulder widths. A tall adult and a kid have very different arms, but both reach about the same number of their own shoulders.</p>
+      <p>This boxer is graded by the game's real Training Dojo code. Grab his glove and throw one.</p>
+    </div>
+    <div class="guide jab-guide" data-guide="cheer"><p class="bubble">It counts in shoulder widths, not meters, so it works for a body of any size.</p></div>
+    <div class="kitcard jab-grid">
+      <div class="frame"><div class="jab-stage stage" style="--ar:1000/640">
+        <canvas class="jab-px" aria-hidden="true"></canvas>
+        <span class="jab-label jab-counts" aria-hidden="true">counts<i> from here</i></span><b class="jab-label jab-tag" aria-hidden="true">0.65</b><span class="jab-label jab-cue" aria-hidden="true">Drag this glove</span>
+        <button class="jab-fist" type="button" aria-label="The boxer's left glove. Drag it, move it with the arrow keys, or press Enter to throw a jab."></button>
+      </div></div>
+      <div class="jab-side">
+        <p class="jab-grade">Your turn</p>
+        <p class="jab-tip">Punch straight out with your left fist.</p>
+        <dl class="jab-rows">
+          <div data-r="reach" class="big"><dt>Shoulder to fist<small class="jab-metres">One width is 0.40 m on this body.</small></dt><dd><b>0.65</b> shoulder widths</dd></div>
+          <div data-r="elbow"><dt>Elbow<small>straight enough from 160°</small></dt><dd><b>45°</b></dd></div>
+          <div data-r="height"><dt>Off shoulder height<small>fine up to 0.53 widths</small></dt><dd><b>0.25</b></dd></div>
+          <div data-r="snap"><dt>Bent to straight<small>fast enough under 150 ms</small></dt><dd><b>not yet</b></dd></div>
+        </dl>
+        <p class="sr" data-say aria-live="polite"></p>
+      </div>
+      <div class="jab-btns"><button class="btn" type="button" data-throw="clean">Throw a clean jab</button><button class="btn" type="button" data-throw="slow">Push it out slowly</button><button class="btn" type="button" data-throw="short">Stop it short</button><button class="btn" type="button" data-size aria-pressed="false">Shrink the boxer</button></div>
+    </div>
+    <p class="w-note jab-note">The laptop shows what the game gets to see. From the front, a good straight punch almost disappears, so the detector watches how the elbow opens. Shrink the boxer and throw again: the meters change, the grade doesn't. A few of our early checks were in plain meters and only fit one adult body. I moved those to shoulder widths, then replayed all 26 moves we had then on bodies from 0.6 to 1.4 times the size.</p>
+  </section>
+
+  <section class="w-row flip">
+    <figure class="w-pic">
+      <div class="die"><img loading="lazy" src="../art/dojo-story/shot-training.webp" width="1600" height="838" alt="The Training Dojo after a jab. It says Great, plus 100 points, and one tip: Arm not straight. Punch all the way out, then pull your hand back to your chin."></div>
+      <figcaption>The Training Dojo in the game. Great, plus the one thing to fix.</figcaption>
+    </figure>
+    <div class="w-text">
+      <h2>One tip at a time</h2>
+      <p>I built the Training Dojo. You pick a style and practice one move at a time with no monster in the way. An outline shows you the move, you copy it, and every try gets a grade.</p>
+      <p>It's lenient on purpose. Any jab it recognizes is at least Great, and it never lists everything you did wrong. It finds the weakest part of that try and gives you one tip about it.</p>
+    </div>
+  </section>
+
+  <section class="w-row">
+    <div class="w-text">
+      <h2>Nobody new could beat the first monster</h2>
+      <p>I wanted to know if a beginner could win, so I wrote simulated players and had each one fight every stop 200 times. The beginner blocks half the attacks and strikes a second and a half late. Against Polyphemus, the first fight in the game, that player won 2% of the time.</p>
+      <p>Softer hits alone didn't fix it. The beginner survived, but the fight dragged on for three and a half minutes. What stood in the way was one of our own tests. It said a player who gets most moves right must need at least 90 seconds, so the giant's health couldn't come down. A beginner is always slower than that player, so a quick first win was impossible.</p>
+      <p>I wrote up the conflict, the team lead agreed to change the rule, and I cut his health from 400 to 162 and softened his hits. The beginner went to 88%, in about 89 seconds.</p>
+    </div>
+    <figure class="w-pic fights">
+      <div class="fights-in">
+        <div><p><b>Before</b> 2 in 100</p><div class="fight-grid" data-won="2" data-giant="cyAttack3" role="img" aria-label="2 of 100 gloves are gold. Polyphemus stands behind them with both fists up."></div><p class="hp"><i style="--w:100%"></i>His health: 400</p></div>
+        <div><p><b>After</b> 88 in 100</p><div class="fight-grid" data-won="88" data-giant="cyDeath7" role="img" aria-label="88 of 100 gloves are gold. Polyphemus lies flat behind them."></div><p class="hp"><i style="--w:40.5%"></i>His health: 162</p></div>
+      </div>
+      <figcaption>Fights the simulated beginner won, out of every 100.</figcaption>
+      <div class="guide" data-guide="happy"><p class="bubble">Each simulated player fought every stop 200 times.</p></div>
+    </figure>
+  </section>
+
+  <section class="w-row flip">
+    <figure class="w-pic wire">
+      <ol>
+        <li class="tabcard"><b>Your friend's browser</b><small>closed</small></li>
+        <li class="cord cut" aria-hidden="true"></li>
+        <li class="tabcard"><b>Vercel</b><small>serves the page, passes calls along</small></li>
+        <li class="cord" aria-hidden="true"></li>
+        <li class="tabcard"><b>Our server on Vultr</b><small>“That room already has two fighters”</small></li>
+      </ol>
+      <figcaption>The first line was cut, but the second one stayed up, so the server never knew.</figcaption>
+    </figure>
+    <div class="w-text">
+      <h2>The room that wouldn't let you back in</h2>
+      <p>Online rooms worked when the game talked straight to our server. On the live site they broke in a strange way. If your friend dropped out, they couldn't come back. Even after 45 seconds the server said the room already had two fighters.</p>
+      <p>On the live site, everything goes through Vercel first. When a browser closed, Vercel kept its own connection to our server open, so as far as the server could tell your friend was still standing there.</p>
+      <p>I stopped relying on that connection. Now each player's browser keeps checking in with short requests, and 20 seconds of silence frees the seat. I ran a full fight between two browsers on the live site to be sure. The friend got back in 18 seconds after asking.</p>
+    </div>
+  </section>
+
+  <section class="w-row start">
+    <div class="w-text half">
+      <h2>What I made</h2>
+      <ul>
+        <li>The Training Dojo, with its grades and tips</li>
+        <li>A mode that brings an iPhone FaceTime call into the fight</li>
+        <li>The browser side of online rooms</li>
+        <li>Two players on one camera</li>
+        <li>A warm-up skill check that tunes the difficulty to you</li>
+        <li>Deployment on Vercel, and on a Vultr server in Docker</li>
+        <li>Tests that open a real browser and play every stop to the end</li>
+      </ul>
+    </div>
+    <div class="w-text half">
+      <h2>What my teammates made</h2>
+      <p>They built the fight engine and the screens, the 3D arenas, most of the monsters' look and movement, the voices and music, and the accounts and Hall of heroes on Tiger Data that won the prize. We worked on some of my list together, FaceTime and the shared camera most of all.</p>
+      <p>We also used AI coding agents, each on its own branch, with rules about who could touch which files.</p>
+      <p>One thing isn't proven yet. The game answered a real FaceTime call and held it for almost two minutes, but we haven't seen a friend's punch land over one.</p>
+    </div>
+  </section>
+</main>
+<nav class="next-way" aria-label="More projects"><div class="next-back"><a href="../index.html#odyssey-dojo">Back to the punching bag on the home page</a></div><a class="next-scene left" href="hydrofly.html" style="--h:222;--n:15;--x:300;--all:300;--fit:215" data-hold="0:4 11:2 12:2"><span class="next-plate"><span>Next</span><b>HydroFly</b><span>A light sweeps the pixel forest and finds a hot spot. Illustration, not real drone data.</span><i></i></span><span class="next-view"><span><img src="../art/next/hydrofly.webp" alt="Illustration of a white four-armed drone above a forest valley. The light under it finds a glowing hot spot." width="480" height="3330" loading="lazy" decoding="async"></span></span></a></nav>
+
+<footer class="foot foot-px sheet paper" id="contact"><div class="foot-in"><div><p>Always happy to talk about building products, startups, or your next hackathon idea. Feel free to reach out!</p><ul class="links"><li><a class="btn" href="mailto:ta26385@my.utexas.edu">ta26385@my.utexas.edu</a></li><li><a class="btn" href="https://www.linkedin.com/in/tanush-agrawal-353058292">LinkedIn</a></li><li><a class="btn" href="https://github.com/tagrawal029">GitHub</a></li></ul></div><div class="foot-pic" aria-hidden="true"><i class="f-star"></i><i class="f-moon"></i><i class="f-letter"></i><i class="f-box"></i><i class="f-flag"></i><i class="f-me"></i></div></div><div class="foot-ground" aria-hidden="true"></div></footer>
+<script type="module" src="../js/story/dojo.js"></script>
+<script type="module" src="../js/zoom.js"></script>
+<script type="module" src="../js/next.js"></script>
+</body></html>

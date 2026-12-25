@@ -1,0 +1,165 @@
+{
+ "note": "Sample ratings from the repo's demo data (nba-demo.json). missing = sum of impact * minutes_share * (1 - availability).",
+ "teams": {
+  "BOS": {
+   "name": "Celtics",
+   "off": 122.2,
+   "def": 110.6,
+   "net": 11.6,
+   "pace": 97.5,
+   "recent": 0.8,
+   "rest": 2,
+   "missing": 0.0
+  },
+  "NYK": {
+   "name": "Knicks",
+   "off": 118.9,
+   "def": 113.4,
+   "net": 5.5,
+   "pace": 96.9,
+   "recent": 0.7,
+   "rest": 2,
+   "missing": 0.0
+  },
+  "CLE": {
+   "name": "Cavaliers",
+   "off": 116.2,
+   "def": 112.8,
+   "net": 3.4,
+   "pace": 99.2,
+   "recent": 0.6,
+   "rest": 1,
+   "missing": 0.0
+  },
+  "MIL": {
+   "name": "Bucks",
+   "off": 118.4,
+   "def": 116.0,
+   "net": 2.4,
+   "pace": 100.0,
+   "recent": 0.55,
+   "rest": 2,
+   "missing": 0.0
+  },
+  "ORL": {
+   "name": "Magic",
+   "off": 112.9,
+   "def": 110.8,
+   "net": 2.1,
+   "pace": 98.2,
+   "recent": 0.65,
+   "rest": 2,
+   "missing": 0.0
+  },
+  "IND": {
+   "name": "Pacers",
+   "off": 120.5,
+   "def": 118.0,
+   "net": 2.5,
+   "pace": 101.2,
+   "recent": 0.7,
+   "rest": 1,
+   "missing": 0.0
+  },
+  "PHI": {
+   "name": "76ers",
+   "off": 117.8,
+   "def": 113.8,
+   "net": 4.0,
+   "pace": 96.8,
+   "recent": 0.6,
+   "rest": 2,
+   "missing": 0.0
+  },
+  "MIA": {
+   "name": "Heat",
+   "off": 113.4,
+   "def": 111.5,
+   "net": 1.9,
+   "pace": 96.5,
+   "recent": 0.55,
+   "rest": 1,
+   "missing": 0.0
+  },
+  "OKC": {
+   "name": "Thunder",
+   "off": 118.7,
+   "def": 110.1,
+   "net": 8.6,
+   "pace": 100.2,
+   "recent": 0.8,
+   "rest": 2,
+   "missing": 0.0
+  },
+  "DEN": {
+   "name": "Nuggets",
+   "off": 119.4,
+   "def": 113.2,
+   "net": 6.2,
+   "pace": 97.4,
+   "recent": 0.75,
+   "rest": 2,
+   "missing": 0.0
+  },
+  "MIN": {
+   "name": "Timberwolves",
+   "off": 115.2,
+   "def": 108.9,
+   "net": 6.3,
+   "pace": 97.8,
+   "recent": 0.7,
+   "rest": 2,
+   "missing": 0.0
+  },
+  "LAC": {
+   "name": "Clippers",
+   "off": 118.2,
+   "def": 114.6,
+   "net": 3.6,
+   "pace": 98.1,
+   "recent": 0.6,
+   "rest": 1,
+   "missing": 0.0
+  },
+  "DAL": {
+   "name": "Mavericks",
+   "off": 117.9,
+   "def": 116.2,
+   "net": 1.7,
+   "pace": 100.0,
+   "recent": 0.65,
+   "rest": 2,
+   "missing": 0.0
+  },
+  "PHX": {
+   "name": "Suns",
+   "off": 119.0,
+   "def": 115.4,
+   "net": 3.6,
+   "pace": 99.6,
+   "recent": 0.6,
+   "rest": 1,
+   "missing": 0.0
+  },
+  "LAL": {
+   "name": "Lakers",
+   "off": 117.5,
+   "def": 116.5,
+   "net": 1.0,
+   "pace": 101.0,
+   "recent": 0.55,
+   "rest": 2,
+   "missing": 0.0
+  },
+  "NOP": {
+   "name": "Pelicans",
+   "off": 117.2,
+   "def": 112.9,
+   "net": 4.3,
+   "pace": 99.4,
+   "recent": 0.5,
+   "rest": 1,
+   "missing": 0.0
+  }
+ }
+}

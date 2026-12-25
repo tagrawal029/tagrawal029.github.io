@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neural research, Tanush Agrawal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="How Tanush Agrawal ran and compared more than 30 systems that turn EEG brain signals into text, and the four stages behind the most efficient ones.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="../css/site.css"><link rel="stylesheet" href="../css/work.css"><link rel="stylesheet" href="../kit/research.css"><link rel="stylesheet" href="../css/research.css">
+<noscript><style>.research-strip,.research-bench,.research-four .research-screen,.research-note,.w-row:has([data-kit]),.research-guide,.needs-js{display:none!important}.research-face{pointer-events:none}</style></noscript>
+<link rel="stylesheet" href="../css/next.css"><link rel="icon" type="image/png" href="../icon.png">
+<link rel="canonical" href="https://tagrawal029.github.io/work/research.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Neural research, Tanush Agrawal"><meta property="og:description" content="How Tanush Agrawal ran and compared more than 30 systems that turn EEG brain signals into text, and the four stages behind the most efficient ones."><meta property="og:url" content="https://tagrawal029.github.io/work/research.html"><meta property="og:image" content="https://tagrawal029.github.io/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="paper" style="--sheet:#3a3f9e;--text:#fff3dc">
+<a class="skip" href="#main">Skip to the story</a>
+<header class="top"><a href="../index.html">Tanush Agrawal</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="../art-music-sports.html">Art, Music &amp; Sports</a><a href="#contact">Contact</a></nav></header>
+<main class="w" id="main">
+  <div class="w-head"><div><h1><img style="--w:214" width="214" height="68" src="../art/research/title.webp" alt="Neural research"></h1>
+    <p class="say">I reached out to Professor Di Wu at the University of Central Florida about using language models to turn brain signals into text, and this research came out of that.</p></div>
+    <dl class="facts"><div><dt>When</dt><dd>December 2024 to September 2026, remote</dd></div><div><dt>My part</dt><dd>Student researcher. I ran and compared the systems and drew the framework.</dd></div><div><dt>Paper</dt><dd>In development with Professor Wu</dd></div></dl></div>
+
+  <div class="w-row research-why"><button class="research-face" type="button" data-head aria-label="Poke the person in the EEG cap"><img src="../art/research/glad.webp" alt="Pixel drawing of a person in profile, wearing glasses and an EEG cap covered in electrodes" width="109" height="139"></button><div class="w-text wide"><h2>Why read brain waves?</h2><p>ALS or locked-in syndrome can take away a person's speech and movement while their mind keeps working. If a computer could turn brain signals into text, they would have another way to talk.</p><h2 class="research-h">Why is it hard?</h2><p>EEG is recorded with electrodes on a cap, from outside the head. The signal is weak and noisy, and it changes from person to person, so something that works on one brain may not work on the next.</p></div>
+    <div class="research-screen research-strip"><canvas data-strip role="img" aria-label="Illustration: a jagged, noisy brain wave on the left and the same wave cleaned up on the right"></canvas></div></div>
+
+  <div class="w-row research-top"><div class="w-text wide"><h2>I took more than 30 systems apart first.</h2></div>
+    <div class="w-text half"><p>I gathered more than 30 systems published since 2020 and ran the software for each one, on servers that Lambda, Inc. gave me access to.</p></div>
+    <div class="w-text half"><p>For every system I logged the dataset, the architecture, the language model, the alignment method, the optimization and the accuracy.</p></div></div>
+  <figure class="research-bench"><canvas data-bench role="img" aria-label="Illustration of a lab at night with a long wall of machines, each showing its own brain wave. One machine after another opens and shows the parts inside it."></canvas><figcaption>An illustration of the comparison. Tap a machine to open it.</figcaption></figure>
+
+  <div class="w-row"><div class="w-text wide"><h2>The four stages they share</h2><p>I compared all of them. The most efficient ones, with the fewest parameters and the most precise sentences, follow the same path.</p></div>
+    <ol class="research-four">
+      <li><div class="research-screen"><canvas data-stage role="img" aria-label="Three noisy waves turning into three smooth ones"></canvas></div><h3>EEG preprocessing</h3><p>Filter the raw signal, remove the interference and put it on one scale.</p></li>
+      <li><div class="research-screen"><canvas data-stage role="img" aria-label="The waves being cut into tiles that use only four shapes and colors"></canvas></div><h3>Vector-quantized encoding</h3><p>Cut the signal into chunks and swap each one for the closest match in a fixed set of codes.</p></li>
+      <li><div class="research-screen"><canvas data-stage role="img" aria-label="The tiles moving into rows, each one over a blank for a letter"></canvas></div><h3>EEG-to-text alignment</h3><p>Put the codes and the text in the same space, so they can be compared.</p></li>
+      <li><div class="research-screen"><canvas data-stage role="img" aria-label="The tiles flipping over into the words brain waves into text"></canvas></div><h3>Language model</h3><p>Hand the result to a language model, which writes the sentence.</p></li>
+    </ol>
+    <p class="research-note kitcard">These screens are illustrations. They are not real EEG or a decoded sentence.</p></div>
+
+  <div class="w-row"><div class="w-text wide"><h2>The map</h2><p>I traced how data moves through each system and drew it all as one diagram. Start with the orange path, which is the four stages from above. The faded blocks are the other parts I found along the way.</p></div>
+    <div class="w-text research-guide"><p data-say>Press the button to follow the orange path. Or tap any block to see what it connects to.</p></div>
+    <div class="kitcard" data-kit></div></div>
+
+  <div class="w-row research-top"><figure class="w-pic small"><div class="die"><img src="../art/research/framework.webp" alt="My original module framework diagram: boxes for each module, labelled with the system it comes from, with arrows from EEG data to a language model and its downstream tasks" width="1305" height="931"></div><figcaption>My original diagram.<span class="needs-js"> The map above has the same connections, with the two downstream boxes merged into one. Open the picture to read every label.</span><noscript> <a href="../art/research/framework.webp">Open it full size</a></noscript></figcaption></figure>
+    <div class="w-text wide"><h2>Not only text</h2><p>The diagram also covers systems for emotion, images and diagnosis. I grouped the modules into ten tasks and listed which papers use them and how.</p></div>
+    <details class="research-ten kitcard"><summary>The ten tasks</summary><div class="research-tasks"><div>
+      <details style="--c:#bcc5ff"><summary>EEG Representation &amp; Adaptation</summary><p>Extract neural features across subjects.</p><dl><div><dt>Modules</dt><dd>EEG Preprocessing, Subject-Specific Adaptation, Transformer Decoder</dd></div><div><dt>Papers</dt><dd>NeuroGPT, Mind2Matter, SEE, ETS, R1</dd></div><div><dt>Methods</dt><dd>Feature extraction, normalization, transformer encoding</dd></div></dl></details>
+      <details style="--c:#d5ead6"><summary>EEG Encoding &amp; Chunking</summary><p>Convert EEG signals into embeddings.</p><dl><div><dt>Modules</dt><dd>EEG Chunking, Encoder, Vector Quantization</dd></div><div><dt>Papers</dt><dd>Mind2Matter, EEG-GPT, BELT, UniMind</dd></div><div><dt>Methods</dt><dd>Temporal segmentation, vector encoding, quantization</dd></div></dl></details>
+      <details style="--c:#e1d4e8"><summary>EEG–Text Alignment &amp; Projection</summary><p>Map EEG embeddings into language space.</p><dl><div><dt>Modules</dt><dd>EEG-to-Text Alignment, Semantic Matching, Task-aware Module</dd></div><div><dt>Papers</dt><dd>BELT, SEE, UniMind, Neural Spell, Thought2Text</dd></div><div><dt>Methods</dt><dd>Contrastive alignment, projection heads, adapter tuning</dd></div></dl></details>
+      <details style="--c:#abe3e4"><summary>Cross-Modal Integration (EEG–Text–Vision)</summary><p>Fuse EEG with eye-tracking, text, and visual signals.</p><dl><div><dt>Modules</dt><dd>Visual Stimulus, Text Encoder, Image Encoder, Cross-Modal Discretization</dd></div><div><dt>Papers</dt><dd>Mind2Matter, UniMind, DeWave, BrainECHO</dd></div><div><dt>Methods</dt><dd>Joint encoders, multimodal VQ, latent spaces</dd></div></dl></details>
+      <details style="--c:#f8c9ca"><summary>Temporal &amp; Contextual Modeling</summary><p>Capture sequence and situational dynamics.</p><dl><div><dt>Modules</dt><dd>Temporal Context Integrator (LSTM), Context Retrieval</dd></div><div><dt>Papers</dt><dd>AREL, EmotionCopilot, R1, UniMind</dd></div><div><dt>Methods</dt><dd>Temporal memory networks, attention-based context</dd></div></dl></details>
+    </div><div>
+      <details style="--c:#b4c4d2"><summary>Emotion &amp; Cognitive Modulation</summary><p>Embed cognitive states into LLM responses.</p><dl><div><dt>Modules</dt><dd>Emotion Recognition, Prompt Construction, Task Head</dd></div><div><dt>Papers</dt><dd>Emotion Copilot, MindChat, Thought2Text</dd></div><div><dt>Methods</dt><dd>Emotion-prompting, sentiment modules</dd></div></dl></details>
+      <details style="--c:#fdf0c8"><summary>Prompt &amp; Task Conditioning</summary><p>Use signals to guide LLM task behavior.</p><dl><div><dt>Modules</dt><dd>Prefix-Tuning Bridge, Neuro-Language Connector, Task-Aware Module</dd></div><div><dt>Papers</dt><dd>MindChat, BELT, UniMind, Neural Spell</dd></div><div><dt>Methods</dt><dd>Prefix/adaptor tuning, semantic prompting, instruction-tuning</dd></div></dl></details>
+      <details style="--c:#f1f0ee"><summary>Reconstruction &amp; Regularization</summary><p>Improve stability and cross-modal effectiveness.</p><dl><div><dt>Modules</dt><dd>Self-Reconstruction Loss, Spectrogram Reconstruction</dd></div><div><dt>Papers</dt><dd>DeWave, BrainECHO, BELT, Mind2Matter</dd></div><div><dt>Methods</dt><dd>Autoencoding, CE, self-supervision</dd></div></dl></details>
+      <details style="--c:#f9d6f0"><summary>Symbol Decoding &amp; Low-Level BCI Control</summary><p>Decode EEG into discrete tokens or symbols.</p><dl><div><dt>Modules</dt><dd>Letter Classification, SSVEP Decoding, Sequence Refinement</dd></div><div><dt>Papers</dt><dd>Neural Spell, MindChat, SSVEP+LLM</dd></div><div><dt>Methods</dt><dd>Token-level EEG decoding, spelling, attention selection</dd></div></dl></details>
+      <details style="--c:#fde3cd"><summary>Downstream Cognitive Applications</summary><p>Outputs for reasoning or visualization.</p><dl><div><dt>Modules</dt><dd>Speech-to-Text, Classification, 3D Imagery, Classifier Module</dd></div><div><dt>Papers</dt><dd>ETS, DeWave, Thought2Text</dd></div><div><dt>Methods</dt><dd>Diagnostic classification, cognitive state inference</dd></div></dl></details>
+    </div></div>
+    <p><a href="../art/research/framework-table.webp">See my original table with the color-coded diagram</a></p></details></div>
+
+  <div class="w-row research-top"><div class="w-text wide"><h2>Where it stands</h2><p>I presented the findings to the research team. The paper with Professor Wu is still being worked on, so there is nothing to link to yet.</p></div>
+    <div class="w-text research-guide"><p data-say>The home page has a short version of this you can play with.</p></div></div>
+</main>
+<nav class="next-way" aria-label="More projects"><div class="next-back"><a href="../index.html#research">Back to the signal on the home page</a></div><a class="next-scene left" href="buck.html" style="--h:228;--n:14;--x:355;--all:330;--fit:250" data-hold="0:4 5:2"><span class="next-plate"><span>Next</span><b>Buck converter</b><span>The red plug goes in, the parts pop up one by one and the bulb turns on.</span><i></i></span><span class="next-view"><span><img src="../art/next/buck.webp" alt="A green circuit board on a workbench wakes up after a red plug goes in, and a light bulb turns on." width="480" height="3192" loading="lazy" decoding="async"></span></span></a></nav>
+<footer class="foot foot-px sheet paper" id="contact"><div class="foot-in"><div><p>Always happy to talk about building products, startups, or your next hackathon idea. Feel free to reach out!</p><ul class="links"><li><a class="btn" href="mailto:ta26385@my.utexas.edu">ta26385@my.utexas.edu</a></li><li><a class="btn" href="https://www.linkedin.com/in/tanush-agrawal-353058292">LinkedIn</a></li><li><a class="btn" href="https://github.com/tagrawal029">GitHub</a></li></ul></div><div class="foot-pic" aria-hidden="true"><i class="f-star"></i><i class="f-moon"></i><i class="f-letter"></i><i class="f-box"></i><i class="f-flag"></i><i class="f-me"></i></div></div><div class="foot-ground" aria-hidden="true"></div></footer>
+<script type="module" src="../js/research-story.js"></script>
+<script type="module" src="../js/zoom.js"></script>
+<script type="module" src="../js/next.js"></script>
+</body></html>

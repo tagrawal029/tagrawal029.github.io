@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>More projects: Tanush Agrawal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="More projects by Tanush Agrawal: myTA, Surge, an NBA game predictor and a stock price model.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/home.css"><link rel="stylesheet" href="css/next.css"><link rel="stylesheet" href="css/myta.css"><link rel="stylesheet" href="css/also.css"><link rel="stylesheet" href="css/more-projects.css">
+<noscript><style>.letters .stage{aspect-ratio:auto!important;display:flex;flex-wrap:wrap;gap:12px 24px}.ltr,.ltr span{position:static!important;transform:none!important;height:auto!important}.frame,.hint .btn,.hint,.guide.hi,.also-do{display:none!important}</style></noscript>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="canonical" href="https://tagrawal029.github.io/more-projects.html">
+<meta property="og:type" content="website"><meta property="og:title" content="More projects: Tanush Agrawal"><meta property="og:description" content="More projects by Tanush Agrawal: myTA, Surge, an NBA game predictor and a stock price model."><meta property="og:url" content="https://tagrawal029.github.io/more-projects.html"><meta property="og:image" content="https://tagrawal029.github.io/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="paper more-page">
+<a class="skip" href="#main">Skip to the projects</a>
+<header class="top"><a href="index.html">Tanush Agrawal</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="about.html">About</a><a href="art-music-sports.html">Art, Music &amp; Sports</a><a href="#contact">Contact</a></nav></header>
+<main id="main">
+<div class="more-head"><h1><img style="--w:325" width="325" height="37" src="art/more-projects/title.webp" alt="More projects"></h1><p>A homework helper I turned into a Windows app, and three smaller things I've built.</p></div>
+<section class="scene paper" id="myta" data-scene="myta">
+  <div class="in"><div class="frame"><div class="myta-stage stage" role="img" aria-label="A page of calculus homework with one wrong step. The pixel monkey from the app sits on top of it. When the step is circled, the monkey boxes it and says where to look."></div></div>
+  <div><h2><img style="--w:124" width="124" height="37" src="art/myta/title.webp" alt="myTA"></h2>
+    <p class="say">A Windows app that helps you do homework without giving you the answer. A small pixel monkey checks each line as you write it.</p>
+    <p class="meta">Four of us started it at HackTX. I turned it into a Windows app.</p>
+    <div class="hint myta-hint"><p class="myta-ask" data-ask>One step is wrong. Tap it.</p><div class="myta-picks" data-picks></div><p class="sr" data-live aria-live="polite"></p></div>
+    <ul class="links"><li><a href="work/myta.html">Read how it was made</a></li><li><a href="https://github.com/tagrawal029/myTA">Code</a></li></ul></div></div>
+</section>
+<section class="scene paper" id="also" data-scene="also">
+  <div class="in">
+  <h2><img style="--w:218" width="218" height="37" src="art/also/title.webp" alt="Also built"></h2>
+  <div class="also-row">
+    <article data-cab="surge">
+      <div class="also-cab"><h3>Surge</h3>
+        <div class="frame"><div class="also-surge stage" role="img" aria-label="Three ringing phones around a small pixel town. When people answer, a line runs from each phone, and the three lines cross at the house with the gas leak."><span class="also-tag" aria-hidden="true">Gas leak</span></div></div>
+        <div class="also-do"><button class="btn" data-surge>Answer the phones</button><p data-say-surge aria-live="polite">Three phones are ringing. Answer them to find the leak.</p></div></div>
+      <div class="also-plate"><p>An AI phone line for disasters. On a simulated earthquake with 50 simulated callers, it placed the hidden gas leak 25 meters from the true spot.</p>
+        <p class="also-note">A prototype that does not replace 911. Team of four, December 2026.</p></div></article>
+    <article data-cab="nba">
+      <div class="also-cab"><h3>NBA game predictor</h3>
+        <div class="frame"><div class="also-nba stage" role="img" aria-label="A pixel basketball court with a cheering crowd. The scoreboard shows a win chance, also written out below."><div class="also-score" aria-hidden="true"><b></b><span></span></div></div></div>
+        <div class="also-do"><button class="btn" data-nba>Shoot</button><p data-say-nba aria-live="polite">Every basket puts a new game on the scoreboard.</p></div></div>
+      <div class="also-plate"><p>A Python pipeline that predicts who wins from team performance and injury reports. Built on my own since July 2026, with help from OpenAI Codex.</p>
+        <p class="also-note">On the scoreboard: the repo's demo model with sample ratings, not a live prediction.</p>
+        <ul class="links"><li><a href="https://github.com/tagrawal029/nba-playoff-predictions-simulator-app">NBA code on GitHub</a></li></ul></div></article>
+    <article data-cab="stock">
+      <div class="also-cab"><h3>Stock price model</h3>
+        <div class="frame"><div class="also-stock stage"><input type="range" min="0" max="7" value="0" aria-label="How many real days have arrived on the sample chart"><span class="also-key" aria-hidden="true"><b>Guess</b><b>Actual</b></span></div></div>
+        <div class="also-do"><button class="btn" data-stock>Show what happened</button><p data-say-stock aria-live="polite">The guess is drawn first. Then the real days arrive.</p></div></div>
+      <div class="also-plate"><p>A Python script that forecasts NVIDIA's stock price with Prophet, Meta's forecasting library, from about 2.5 years of daily closing prices. I started it on my own in August 2026.</p>
+        <p class="also-note">Sample data, not the script's results.</p>
+        <ul class="links"><li><a href="https://github.com/tagrawal029/nvda-stock-predictor">Stock code on GitHub</a></li></ul></div></article>
+  </div>
+  </div>
+</section>
+<p class="more-back"><a class="btn" href="index.html#work">Back to my main projects</a></p>
+</main>
+<footer class="foot foot-px sheet paper" id="contact"><div class="foot-in"><div><p>Always happy to talk about building products, startups, or your next hackathon idea. Feel free to reach out!</p><ul class="links"><li><a class="btn" href="mailto:ta26385@my.utexas.edu">ta26385@my.utexas.edu</a></li><li><a class="btn" href="https://www.linkedin.com/in/tanush-agrawal-353058292">LinkedIn</a></li><li><a class="btn" href="https://github.com/tagrawal029">GitHub</a></li></ul></div><div class="foot-pic" aria-hidden="true"><i class="f-star"></i><i class="f-moon"></i><i class="f-letter"></i><i class="f-box"></i><i class="f-flag"></i><i class="f-me"></i></div></div><div class="foot-ground" aria-hidden="true"></div></footer>
+<script type="module" src="js/scenes.js"></script>
+</body></html>

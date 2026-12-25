@@ -1,0 +1,29 @@
+import { clock, reduced, lerp, ease, clamp, cutEdge } from './paper.js';
+import { guide } from './guide.js';
+import { signal, box, hash, IN, INK, RAW, LITE } from './research-draw.js';
+import { mount } from '../kit/research.js';
+cutEdge(document.querySelector('.foot'), 5); mount(document.querySelector('[data-kit]'));
+document.querySelectorAll('.research-guide').forEach(guide);
+const whole = (cv, w) => { const d = devicePixelRatio || 1, p = Math.max(1, Math.floor(cv.parentElement.clientWidth / w * d + .05)) / d; cv.style.width = w * p + 'px' };
+document.querySelectorAll('[data-stage]').forEach(async (cv, i) => {
+  const s = await signal({ still: reduced }), g = cv.getContext('2d'), k = i + 1; cv.width = IN.w; cv.height = IN.h; const fit = () => whole(cv, IN.w); fit(); new ResizeObserver(fit).observe(cv.parentElement);
+  if (reduced) { s.set(k); s.draw(g, 0, 0, 0); return } let at = -.4 * i, hold = 0; s.set(i); s.draw(g, 0, 0, 0);
+  clock.add(cv, (t, dt) => { at += dt; const T = at % 7.5, v = T < 1 ? i : T < 2.6 ? lerp(i, k, ease.inOut((T - 1) / 1.6)) : T < 7 ? k : lerp(k, i, (T - 7) / .5); if (v !== hold) s.set(hold = v); s.step(dt); s.draw(g, 0, 0, Math.floor(t * 12) / 12) });
+});
+{ const cv = document.querySelector('[data-strip]'), g = cv.getContext('2d'); let W = 0, cut = .5, to = .5, px = 3; const H = 34;
+  const draw = q => { const t = q / 12, X = Math.round(cut * W); g.fillStyle = '#171a45'; g.fillRect(0, 0, W, H); g.fillStyle = '#23275f'; for (let x = 8; x < W; x += 16) g.fillRect(x, 17, 3, 1); let p; const run = []; for (let x = 0; x < W; x++) { const y = Math.round(16 + Math.sin(x * .11 - t * 3) * 6 + Math.sin(x * .047 - t * 1.6) * 4 + (x < X ? hash(x >> 1, q) * 9 : 0)), a = p ?? y; run.push([x, Math.min(a, y) - 1, Math.abs(a - y) + 3]); p = y }
+    g.fillStyle = INK; for (const [x, y, h] of run) g.fillRect(x - 1, y - 1, 3, h + 2); run.forEach(([x, y, h]) => { const c = x < X ? 1 : 2; g.fillStyle = RAW[c]; g.fillRect(x, y, 1, h); g.fillStyle = LITE[c]; g.fillRect(x, y, 1, 1) }); g.fillStyle = INK; g.fillRect(X - 1, 0, 4, H); g.fillStyle = '#fff3dc'; g.fillRect(X, 0, 2, H) };
+  const fit = () => { const room = cv.parentElement.clientWidth, d = devicePixelRatio || 1; px = Math.round((room > 560 ? 3 : 2) * d) / d; W = Math.floor(room / px); cv.width = W; cv.height = H; cv.style.width = W * px + 'px'; draw(0) }; fit(); new ResizeObserver(fit).observe(cv.parentElement);
+  const move = e => { const r = cv.getBoundingClientRect(); to = clamp((e.clientX - r.left) / r.width, .02, .98); if (reduced) { cut = to; draw(0) } }; cv.addEventListener('pointermove', move); cv.addEventListener('pointerdown', move);
+  if (!reduced) clock.add(cv, (t, dt) => { cut += (to - cut) * Math.min(1, dt * 14); draw(Math.floor(t * 12)) }, { fps: 30 }) }
+{ const b = document.querySelector('[data-head]'), im = b.querySelector('img'), src = m => `../art/research/${m}.webp`; for (const m of ['wince', 'calm']) new Image().src = src(m); let busy = 0; const face = (m, ms) => { busy = 1; im.src = src(m); setTimeout(() => { im.src = src('glad'); busy = 0 }, ms) };
+  b.addEventListener('click', () => face('wince', 900)); if (!reduced) setInterval(() => !busy && !document.hidden && face('calm', 170), 3400) }
+{ const cv = document.querySelector('[data-bench]'), g = cv.getContext('2d'), R = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h) }, U = 40, V = 36, COL = ['#8cc7e8', '#fff3dc', '#f4a9b8', '#f2a71b']; let N = 33, W = 0, H = 0, px = 4, cols = 1, x0 = 0, open = 3, hold = 0; const lid = Array(60).fill(0); lid[3] = reduced ? 1 : 0;
+  const draw = q => { R(0, 0, W, H, '#282c78'); for (let y = 0; y < H; y += 2) for (let x = y / 2 % 2; x < W; x += 2) R(x, y, 1, 1, '#2f3488'); for (let r = 0; r * V < H; r++) { R(0, r * V + 33, W, 4, INK); R(0, r * V + 34, W, 2, '#b8693c'); R(0, r * V + 34, W, 1, '#dc9560') }
+    for (let i = 0; i < N; i++) { const x = x0 + i % cols * U, y = (i / cols | 0) * V + 5, k = lid[i], wave = [RAW[i % 3], LITE[i % 3]]; box(g, x, y, U - 4, 28, i === open ? '#fff3dc' : '#d8c7a4'); R(x + 1, y + 25, U - 6, 2, '#a8936a'); R(x + 3, y + 3, 30, 18, INK);
+      R(x + 4, y + 4, 28, 16, '#12573a'); R(x + 6, y + 12, 24, 1, '#f2a71b'); COL.forEach((c, j) => { const up = k > .9 && (q >> 1) % 8 === j ? 1 : 0; box(g, x + 5 + j * 7, y + 8 - up, 6, 8, c, 0) });
+      const h = Math.round(16 * (1 - k)); if (h > 0) { R(x + 4, y + 4, 28, h, '#171a45'); let p; const m = y + 11 - Math.round(16 * k); for (let a = 0; a < 28; a++) { const b = m + Math.round(Math.sin(a * (.25 + i % 5 * .07) - q * (.2 + i % 4 * .05) + i) * (3 + i % 3) + hash(a, i) * (i % 4) * .6), c = p ?? b, t = Math.min(b, c), e = Math.max(b, c) + 1; for (let yy = Math.max(t, y + 4); yy <= Math.min(e, y + 3 + h); yy++) R(x + 4 + a, yy, 1, 1, wave[yy === t ? 1 : 0]); p = b } if (k) R(x + 4, y + 3 + h, 28, 1, '#fff3dc') }
+      R(x + 27, y + 23, 3, 2, (q >> 2) % 5 === i % 5 ? '#fff3dc' : '#ef6a2d'); R(x + 5, y + 23, 8, 1, INK) } };
+  const fit = () => { const d = devicePixelRatio || 1, room = document.documentElement.clientWidth; px = Math.round((room > 1500 ? 4 : room > 700 ? 3 : 2) * d) / d; W = Math.ceil(room / px); cols = Math.floor((W - 6) / U); N = Math.ceil(31 / cols) * cols; H = Math.ceil(N / cols) * V + 1; x0 = (W - cols * U + 4) >> 1; cv.width = W; cv.height = H; cv.style.width = W * px + 'px'; draw(0) }; fit(); addEventListener('resize', fit);
+  cv.addEventListener('click', e => { const b = cv.getBoundingClientRect(), c = Math.floor(((e.clientX - b.left) / px - x0) / U), i = Math.floor((e.clientY - b.top) / px / V) * cols + c; if (c < 0 || c >= cols || i < 0 || i >= N) return; open = i; hold = -3; if (reduced) { lid.fill(0); lid[i] = 1; draw(0) } });
+  if (!reduced) clock.add(cv, (t, dt) => { if ((hold += dt) > 2.4) { hold = 0; open = (open + 1) % N } lid.forEach((k, i) => lid[i] = clamp(k + (i === open ? dt : -dt) * 3.2)); draw(Math.floor(t * 12)) }, { fps: 12 }) }

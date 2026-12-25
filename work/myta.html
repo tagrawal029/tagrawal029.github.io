@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>myTA, Tanush Agrawal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="myTA is a Windows app that checks your homework as you write it and never gives you the answer. How it was made.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="../css/site.css"><link rel="stylesheet" href="../css/work.css"><link rel="stylesheet" href="../kit/homework.css"><link rel="stylesheet" href="../css/myta.css">
+<noscript><style>.myta-talk,.w-row:has(>#homework),.w-pic:has(.myta-tick),.myta-band,.w-pic:has([data-owl]),.guide{display:none!important}</style></noscript>
+<link rel="stylesheet" href="../css/next.css"><link rel="icon" type="image/png" href="../icon.png">
+<link rel="canonical" href="https://tagrawal029.github.io/work/myta.html">
+<meta property="og:type" content="website"><meta property="og:title" content="myTA, Tanush Agrawal"><meta property="og:description" content="myTA is a Windows app that checks your homework as you write it and never gives you the answer. How it was made."><meta property="og:url" content="https://tagrawal029.github.io/work/myta.html"><meta property="og:image" content="https://tagrawal029.github.io/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="paper" style="--sheet:#8cc7e8;--text:#231a1c">
+<a class="skip" href="#main">Skip to the story</a>
+<header class="top"><a href="../index.html">Tanush Agrawal</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="../art-music-sports.html">Art, Music &amp; Sports</a><a href="#contact">Contact</a></nav></header>
+<main class="w" id="main">
+<div class="w-head">
+    <div><h1><img style="--w:124" width="124" height="37" src="../art/myta/title.webp" alt="myTA"></h1>
+      <p class="say">A Windows app that sits on top of your notes while you do homework. A small pixel monkey reads the problem, watches your work, and puts a red box around a step when something's off. You can ask it for a hint or a short video, but it won't give you the answer.</p>
+      <ul class="links"><li><a href="https://github.com/tagrawal029/myTA">Code</a></li><li><a href="https://devpost.com/software/myta">Devpost</a></li></ul></div>
+    <dl class="facts"><div><dt>Started</dt><dd>October 2026, at HackTX</dd></div><div><dt>Team</dt><dd>Me and three teammates, for the first version</dd></div><div><dt>My part</dt><dd>The Windows app</dd></div><div><dt>Built with</dt><dd>Electron, React, TypeScript, Gemini, SerpApi</dd></div></dl>
+  </div>
+
+  <figure class="w-pic full"><div class="die"><img src="../art/myta/myta-mistake.webp" alt="The myTA app over a page of calculus. A red box marks cos(3x²) in the second line. The monkey says: Look at your second line. You took the derivative of the outside, but what happens to the 3x² inside it?" width="1700" height="1062"></div><figcaption>The app's real windows over a sample notes page. The replies in these pictures are the scripted ones from the app's own test.</figcaption></figure>
+
+  <div class="w-row"><div class="w-text wide"><h2>Most people don't ask for help</h2><p>When you get stuck on homework, you reread the problem, type the same wrong thing again, and quietly give up. A chatbot will help, but most of them just hand you the answer. That feels good for a minute and teaches you nothing.</p><p>We wanted something in between: a tutor that notices the slip, tells you where it is, and then lets you fix it.</p></div>
+    <div class="w-pic small myta-talk" data-talk><p>I’ll show you where to look. Fixing it is your job.</p></div></div>
+
+  <div class="w-row"><div class="kitcard myta-panel" id="homework"></div></div>
+
+  <div class="w-row"><div class="w-text"><h2>Knowing when to look</h2><p>If the app checked while you were still writing, every half-finished line would look like a mistake. So more than once a second it takes a tiny gray picture of your page. When the picture changes and then stays still for about a second, you've probably finished a line. Only then does it read your work.</p><p>One new line is a very small part of a big window, so averaging the whole picture would miss it. The app counts the pixels that clearly changed instead. A blinking cursor doesn't set it off, but one new word does.</p></div>
+    <figure class="w-pic"><div class="myta-panel myta-tick" role="img" aria-label="Six small gray pictures of a page. A line of writing grows across the first three. The last three are the same, and the final one is marked: read it now."></div><figcaption>An illustration of the idea, with the new pixels in red. The picture changes, then holds still, and the app reads it.</figcaption></figure></div>
+
+  <div class="w-row"><figure class="w-pic"><div class="die"><img src="../art/myta/myta-hint.webp" alt="The same page after asking for a hint. The monkey asks: What two functions are stacked inside each other in sin(3x²)?" width="1700" height="1062" loading="lazy"></div><figcaption>A hint is a question. Each one gets a little more specific.</figcaption></figure>
+    <div class="w-text"><h2>Not giving it away</h2><p>To check your work, the app has to solve the problem itself first. So it always knows the answer, and it could let it slip.</p><p>Every hint is checked before you see it. First, plain code compares it with the answer in many of the ways you could write it, so 0.5, 1/2 and 50% count as the same thing. Then a second AI model reads it. If either one catches a leak, the hint gets rewritten. After three tries, you get a simple question instead.</p><p>The note about a mistake is checked too. If it leaks, a plain one takes its place.</p></div></div>
+
+  <figure class="myta-band"><div class="myta-gates"><canvas role="img" aria-label="Three drafts of a hint roll along a desk through two gates, in front of the hills. The first two are stopped. The third reaches the monkey."></canvas><b data-gate>Plain code</b><b data-gate>Second AI</b></div>
+    <div class="myta-under"><p data-line aria-live="off"></p><button type="button" class="btn">Play it again</button></div><figcaption>An illustration of one hint that needed all three tries. If the third draft had leaked too, you would get a ready-made question.</figcaption></figure>
+
+  <div class="w-row"><div class="w-text wide"><h2>The tutor nobody could see</h2><p>The first version was a Chrome extension, and the tutor was a purple owl. It was supposed to slide in when you looked stuck. The score that decided you were stuck was right. The status said the owl had been shown. But there was no owl.</p><p>We only found out why by opening the extension in a real browser and taking screenshots. The slide-in animation was stuck on its first frame, so the owl was there the whole time and you couldn't see it. The same screenshots showed pages where it could never appear at all, like the browser's PDF viewer, so the team added a badge on the toolbar for those.</p><p>The code said the owl was showing. It took a picture of the page to see that it wasn't.</p></div>
+    <figure class="w-pic small"><div class="myta-window" data-owl><div class="myta-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="myta-web"></div><div class="myta-status"><p data-out aria-live="polite">Status: the owl has been shown.</p><button type="button" class="btn">Take a screenshot</button></div></div><figcaption>An illustration, not the real extension.</figcaption></figure></div>
+
+  <div class="w-row"><div class="w-text"><h2>Who did what</h2><p>The four of us started myTA at HackTX, where a teammate wrote the first extension. After the weekend I turned it into a Windows app, so now it sits on top of note apps like OneNote, not only in a browser tab. That's the version you see on this page.</p></div>
+    <figure class="w-pic"><div class="die"><img src="../art/myta/myta-solved.webp" alt="The finished problem. The monkey throws its arms up under a gold star and says: You got it!" width="1700" height="1062" loading="lazy"></div><figcaption>Fix the line yourself and the box goes away.</figcaption></figure></div>
+</main>
+<nav class="next-way" aria-label="More projects"><div class="next-back"><a href="../more-projects.html#myta">Back to more projects</a></div><a class="next-scene left" href="amber.html" style="--h:212;--n:14;--x:371;--all:373;--fit:216" data-hold="0:3 5:2 6:4"><span class="next-plate"><span>Next</span><b>Amber</b><span>The power dies in the middle of a crash, and the record is still safe.</span><i></i></span><span class="next-view"><span><img src="../art/next/amber.webp" alt="A red test car crashes, scissors cut its power cord, and a glowing block of amber rises with the crash record inside." width="480" height="2968" loading="lazy" decoding="async"></span></span></a></nav>
+<footer class="foot foot-px sheet paper" id="contact"><div class="foot-in"><div><p>Always happy to talk about building products, startups, or your next hackathon idea. Feel free to reach out!</p><ul class="links"><li><a class="btn" href="mailto:ta26385@my.utexas.edu">ta26385@my.utexas.edu</a></li><li><a class="btn" href="https://www.linkedin.com/in/tanush-agrawal-353058292">LinkedIn</a></li><li><a class="btn" href="https://github.com/tagrawal029">GitHub</a></li></ul></div><div class="foot-pic" aria-hidden="true"><i class="f-star"></i><i class="f-moon"></i><i class="f-letter"></i><i class="f-box"></i><i class="f-flag"></i><i class="f-me"></i></div></div><div class="foot-ground" aria-hidden="true"></div></footer>
+<script type="module">import { cutEdge } from '../js/paper.js'; import { mount } from '../kit/homework.js'; import { talker, ticks, owl, gates } from '../js/myta-story.js'; const $ = s => document.querySelector(s); cutEdge($('.foot'), 5); mount($('#homework')); talker($('[data-talk]')); ticks($('.myta-tick')); owl($('[data-owl]')); gates($('.myta-band'));</script>
+<script type="module" src="../js/zoom.js"></script>
+<script type="module" src="../js/next.js"></script>
+</body></html>

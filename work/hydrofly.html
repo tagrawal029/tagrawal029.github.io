@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HydroFly, Tanush Agrawal</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="HydroFly is a prototype drone for spotting wildfire risk, designed to run on hydrogen. How we made the prototype, the software and the business around it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="../css/site.css"><link rel="stylesheet" href="../css/work.css"><link rel="stylesheet" href="../css/hydrofly.css">
+<noscript><style>.guide,.hydrofly-range,.hydrofly-count canvas,.hydrofly-key,.hydrofly-fine{display:none!important}</style></noscript>
+<link rel="stylesheet" href="../css/next.css"><link rel="icon" type="image/png" href="../icon.png">
+<link rel="canonical" href="https://tagrawal029.github.io/work/hydrofly.html">
+<meta property="og:type" content="website"><meta property="og:title" content="HydroFly, Tanush Agrawal"><meta property="og:description" content="HydroFly is a prototype drone for spotting wildfire risk, designed to run on hydrogen. How we made the prototype, the software and the business around it."><meta property="og:url" content="https://tagrawal029.github.io/work/hydrofly.html"><meta property="og:image" content="https://tagrawal029.github.io/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="paper" style="--sheet:#ef6a2d;--text:#231a1c">
+<a class="skip" href="#main">Skip to the story</a>
+<header class="top"><a href="../index.html">Tanush Agrawal</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="../art-music-sports.html">Art, Music &amp; Sports</a><a href="#contact">Contact</a></nav></header>
+<main class="w" id="main">
+  <div class="w-head">
+    <div><h1><img style="--w:195" width="195" height="37" src="../art/hydrofly/title.webp" alt="HydroFly"></h1>
+      <p class="say">A prototype drone for spotting wildfire risk, designed to run on hydrogen. In summer 2025 I worked on it with a team, as a start-up.</p></div>
+    <dl class="facts"><div><dt>When</dt><dd>June to July 2025</dd></div><div><dt>Where</dt><dd>UC Berkeley M.E.T. Innovation Academy</dd></div><div><dt>My part</dt><dd>Designed, engineered and 3D-printed the prototype with the team, and programmed the thermal-imaging software</dd></div><div><dt>How it went</dt><dd>Pitched to Berkeley's SkyDeck, top 5 of 20+ teams</dd></div></dl>
+  </div>
+
+  <div class="w-row">
+    <figure class="w-pic"><div class="die"><img src="../art/hydrofly/photo-in-hand.webp" alt="The white 3D-printed drone held up in two hands: an eight-sided body with small black electronics inside and four arms with propellers" width="540" height="412"></div><figcaption>The real prototype, 3D-printed in white.</figcaption></figure>
+    <div class="w-text"><h2>What we were trying to do</h2><p>Our idea was a drone that looks at a forest in thermal and picks out the areas most at risk of fire, so prevention can go where it's needed.</p><p>We wanted it to run on hydrogen. That's why the design comes with its own landing pad: in our plan, the drone lands there and refuels.</p></div>
+  </div>
+
+  <div class="w-row hydrofly-swap">
+    <div class="w-text"><h2>The prototype</h2><p>We designed it in CAD first, then 3D-printed it. The body has eight sides and sits open in the middle for the electronics. In the design, each of the four arms ends in a tall motor housing, with a propeller on top and another one underneath.</p><p>It's a prototype, not a finished aircraft.</p>
+      <div class="guide"><span data-guide="happy"></span><p class="bubble">Drag the line. The pixel drone is drawn right on top of the CAD model.</p></div></div>
+    <figure class="w-pic">
+      <div class="die"><div class="hydrofly-wipe" style="--at:50"><div class="view"><img class="px" src="../art/hydrofly/compare.webp" alt="The drone and its landing pad as pixel art, white with four arms" width="114" height="97"><img class="over" src="../art/hydrofly/photo-cad.webp" alt="The team's CAD model: a drone with four arms, a propeller above and below each motor, and a landing pad with a post in the middle" width="1100" height="926"><i aria-hidden="true"></i></div></div></div>
+      <label class="hydrofly-range"><span>Pixels</span><input type="range" min="0" max="100" value="50" aria-label="Slide between the pixel drone and the CAD model"><span>CAD</span></label></figure>
+  </div>
+
+  <section class="hydrofly-soft">
+    <div class="w-row"><div class="w-text wide"><h2>The thermal software</h2><p>My other job was the software. I programmed software that checks thermal footage from the air for wildfire risk.</p><p>One slide in our deck shows a hot area with a white box around it. It's the idea behind the box you find in the pixel forest on my homepage.</p></div>
+      <div class="w-text guide"><span data-guide="alert"></span><p class="bubble">These six steps are the plan we pitched. Right below them is how far the model really got.</p></div></div>
+    <ol class="hydrofly-steps">
+      <li><img src="../art/hydrofly/step-capture.webp" alt="" width="28" height="28"><span>Thermal data captured via drone imaging</span></li>
+      <li><img src="../art/hydrofly/step-map.webp" alt="" width="28" height="28"><span>Drone data matched with maps</span></li>
+      <li><img src="../art/hydrofly/step-time.webp" alt="" width="28" height="28"><span>Data is adjusted for time and conditions</span></li>
+      <li><img src="../art/hydrofly/step-risk.webp" alt="" width="28" height="28"><span>AI model trained to spot fire risk</span></li>
+      <li><img src="../art/hydrofly/step-history.webp" alt="" width="28" height="28"><span>Uses historical data to predict danger</span></li>
+      <li><img src="../art/hydrofly/step-update.webp" alt="" width="28" height="28"><span>System updated using real fire data</span></li>
+    </ol>
+  </section>
+
+  <div class="w-row">
+    <figure class="w-pic"><div class="die"><img src="../art/hydrofly/photo-training.webp" alt="Two charts from training. Precision climbs from about 0.43 to about 0.61, and recall climbs from about 0.41 to about 0.55, over 75 rounds" width="1200" height="734" loading="lazy"></div><figcaption>Two of the training charts from our deck. Left: how many of its boxes were right. Right: how much of the smoke and fire it found.</figcaption></figure>
+    <div class="w-text"><h2>What it still got wrong</h2><p>We also trained a model to find smoke and fire in photos. After 75 rounds of training it found a little over half of what was there, and about 4 in 10 of its boxes were wrong.</p><p>Recall was still going up, but that's not good enough to trust with a real forest. We put the charts in the deck as they were.</p></div>
+  </div>
+
+  <section class="hydrofly-count" aria-labelledby="count">
+    <div class="w-text"><h2 id="count">What that means for 20 fires</h2><p>At those numbers, the model boxes about 11 of them and misses about 9. It also draws about 7 boxes where nothing is burning.</p></div>
+    <canvas role="img" aria-label="A pixel-art forest with 20 small fires. Eleven have a solid box around them and nine have no box. Seven dashed boxes sit around other things, like a fox, deer and golden trees."></canvas>
+    <div class="hydrofly-key"><ul><li><i class="yes"></i>11 fires found</li><li><i class="none"></i>9 fires missed</li><li><i class="no"></i>7 boxes with no fire</li></ul><button class="btn" type="button">Try another forest</button></div>
+    <p class="hydrofly-fine">Illustration, not real drone data. The counts come from the two charts above, rounded.</p>
+  </section>
+
+  <div class="w-row hydrofly-swap">
+    <div class="w-text"><h2>The business</h2><p>The other half was the company. The team wrote a business plan and a financial model, then we pitched to Berkeley's SkyDeck. We finished in the top 5 of more than 20 teams.</p><p>We made the prototype, the software and the business plan together.</p></div>
+    <figure class="w-pic"><div class="die"><img src="../art/hydrofly/photo-meet.webp" alt="Pitch slide: Meet Hydrofly, a sustainable hydrogen-powered drone for targeted wildfire prevention, with the team's line-drawn drone logo" width="1200" height="670" loading="lazy"></div><figcaption>The opening of our pitch, with the logo.</figcaption></figure>
+  </div>
+
+  <div class="hydrofly-end"><img src="../art/hydrofly/fox.webp" alt="" width="24" height="21"><p class="bubble">There's a hot spot hiding in the pixel forest. I'm in there too, and I'm not the fire.</p></div>
+</main>
+<nav class="next-way" aria-label="More projects"><div class="next-back"><a href="../index.html#hydrofly">Back to the valley on the home page</a></div><a class="next-scene" href="myta.html" style="--h:214;--n:15;--x:130;--all:130;--fit:220" data-hold="0:4 4:4 6:5 10:2"><span class="next-plate"><span>Next</span><b>myTA</b><span>The monkey boxes the wrong step and says where to look.</span><i></i></span><span class="next-view"><span><img src="../art/next/myta.webp" alt="A pixel monkey sits on a page of calculus homework, a wrong step is boxed and fixed, and the monkey cheers." width="480" height="3210" loading="lazy" decoding="async"></span></span></a></nav>
+<footer class="foot foot-px sheet paper" id="contact"><div class="foot-in"><div><p>Always happy to talk about building products, startups, or your next hackathon idea. Feel free to reach out!</p><ul class="links"><li><a class="btn" href="mailto:ta26385@my.utexas.edu">ta26385@my.utexas.edu</a></li><li><a class="btn" href="https://www.linkedin.com/in/tanush-agrawal-353058292">LinkedIn</a></li><li><a class="btn" href="https://github.com/tagrawal029">GitHub</a></li></ul></div><div class="foot-pic" aria-hidden="true"><i class="f-star"></i><i class="f-moon"></i><i class="f-letter"></i><i class="f-box"></i><i class="f-flag"></i><i class="f-me"></i></div></div><div class="foot-ground" aria-hidden="true"></div></footer>
+<script type="module">
+import { cutEdge } from '../js/paper.js'; import { me } from '../js/guide.js'; document.querySelectorAll('[data-guide]').forEach(e => e.replaceWith(me(e.dataset.guide))); cutEdge(document.querySelector('.foot'), 5);
+const wipe = document.querySelector('.hydrofly-wipe .view'), range = document.querySelector('.hydrofly-range input');
+const set = v => { range.value = v; wipe.style.setProperty('--at', v) }; range.addEventListener('input', () => set(range.value));
+const at = e => { const r = wipe.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100) };
+wipe.addEventListener('pointerdown', e => { if (e.button) return; if (e.pointerType === 'mouse') e.preventDefault(); wipe.setPointerCapture(e.pointerId); at(e) }); wipe.addEventListener('pointermove', e => { if (e.buttons) at(e) });
+</script>
+<script type="module" src="../js/hydrofly-story.js"></script>
+<script type="module" src="../js/zoom.js"></script>
+<script type="module" src="../js/next.js"></script>
+</body></html>
