@@ -24,7 +24,7 @@ export function mount(el) {
     h('div', { class: 'kit-homework-page' }, h('p', { class: 'kit-homework-problem' }, 'Problem 2a. Find dy/dx for ', h('span', { style: 'white-space:nowrap' }, 'y = sin(3x²)')), page),
     h('div', { class: 'kit-homework-helper' }, monkey, card),
     h('div', { class: 'kit-homework-next' }, ask, picks),
-    h('p', { class: 'kit-homework-fine' }, 'A short recreation of one problem. The feedback, the hints and the monkey are the app’s own. Nothing is checked live.'));
+    h('p', { class: 'kit-homework-fine' }, 'A short recreation of one problem. The feedback, the hints, and the monkey are the app’s own. Nothing is checked live.'));
   el.append(root);
 
   let mood = '';

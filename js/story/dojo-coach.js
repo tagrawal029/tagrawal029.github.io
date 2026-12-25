@@ -2389,7 +2389,7 @@ var COACHING = {
   },
   elbow_strike: {
     well: "Arm folded tight, elbow swung across at shoulder height.",
-    whole: tip("whole strike", "Fold your arm tight, lift the elbow to shoulder height and swing it across your chest."),
+    whole: tip("whole strike", "Fold your arm tight, lift the elbow to shoulder height, and swing it across your chest."),
     faults: eitherSide3((side) => [
       max2(`${side} arm folded tight`, "fold", "Arm too open. Fold it tight, hand by your chest, so the elbow leads."),
       min2(`${side} elbow up at shoulder height`, "height", "Elbow too low. Lift it to shoulder height before you swing."),
@@ -2576,7 +2576,7 @@ var move27 = {
   name: "Elbow strike",
   kind: "strike",
   prompt: "ELBOW",
-  hint: "Fold one arm tight, lift the elbow to shoulder height and swing it across in front of your chest",
+  hint: "Fold one arm tight, lift the elbow to shoulder height, and swing it across in front of your chest",
   key: "e",
   diagram: { leftElbow: [47, 33], leftWrist: [38, 29], rightElbow: [62, 42], rightWrist: [57, 26] },
   teaches: "Too close to swing a fist, your elbow is a hard point that can make room to leave.",
@@ -3403,7 +3403,7 @@ var EXTRA_TIPS = {
   roundhouse_kick: tip3("knee out first", "Lift your knee out to the side first, then swing your foot round and snap it back."),
   side_kick: tip3("push sideways", "Lift your knee, then push your foot straight out to the side until the leg is straight."),
   low_kick: tip3("low and straight", "Keep it low and quick: a straight leg to shin height, then your foot straight back."),
-  elbow_strike: tip3("tight fold", "Fold your arm tight, lift the elbow to shoulder height and swing it across your chest."),
+  elbow_strike: tip3("tight fold", "Fold your arm tight, lift the elbow to shoulder height, and swing it across your chest."),
   palm_heel: tip3("face height", "Push the heel of your open hand straight out to face height, then bring it back."),
   high_block: tip3("forearm level", "Lift one forearm level above your forehead, elbow out to the side, and hold it a beat."),
   low_block: tip3("sweep", "Start with the hand at your other shoulder, then sweep it down and out past your hip."),

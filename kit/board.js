@@ -1,7 +1,7 @@
 import { h, s, scope, reduced } from './util.js';
 const NETS = [
   ['Vin+', 'Input', ['Vin+'], 'The higher DC voltage arrives here and waits at the top MOSFET, Q1.'],
-  ['SW', 'Switch node', ['SW', 'Net-(Q1-S)'], 'Q1, Q2 and the inductor meet here. It flips between the input voltage and ground.'],
+  ['SW', 'Switch node', ['SW', 'Net-(Q1-S)'], 'Q1, Q2, and the inductor meet here. It flips between the input voltage and ground.'],
   ['Vout+', 'Output', ['Vout+'], 'After the inductor and capacitor, the square wave has settled into a lower DC voltage.'],
   ['PWM', 'PWM in', ['PWM'], 'The square wave that sets the timing. Its duty cycle decides the output voltage.'],
   ['HIGHDR', 'High gate', ['HIGHDR', 'Net-(Q1-G)'], 'The gate driver turns Q1 on and off through a 100 Ω resistor.'],

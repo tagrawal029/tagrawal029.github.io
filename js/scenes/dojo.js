@@ -1,6 +1,6 @@
 import { stage, world, wideView, clock, spring, onArrive, reduced, clamp, ease } from '../paper.js';
 const W = 250, H = 175, M = 4, LINES = ['Punch the bag until it breaks.', 'The seam split. Something moved in there.', 'It’s looking at you. One more.', 'Polyphemus, the first monster. Punch him.', 'Down he goes. He always gets back up.', 'Polyphemus, the first monster in the game.'];
-const SAID = { bag: 'A punching bag hangs in a dojo with a brick wall.', cave: 'Polyphemus, a one-eyed giant, stands in his cave at sunset with a fire, a tall jar, a sheep and a ship out at sea.' };
+const SAID = { bag: 'A punching bag hangs in a dojo with a brick wall.', cave: 'Polyphemus, a one-eyed giant, stands in his cave at sunset with a fire, a tall jar, a sheep, and a ship out at sea.' };
 const WX = 195, WY = 80; // where the small picture's 0,0 sits in the wide pictures (WIDE in parts/dojo.mjs)
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingEnabled = false; return g };
 const rnd = (a, b) => a + Math.random() * (b - a), R = Math.round, step12 = t => Math.floor(t * 12);

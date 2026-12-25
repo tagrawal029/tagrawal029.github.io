@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <title>Buck converter, by Tanush Agrawal</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="How I laid out, soldered and tested a two-layer voltage converter board in my circuits lab at UT Austin.">
+<meta name="description" content="How I laid out, soldered, and tested a two-layer voltage converter board in my circuits lab at UT Austin.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
 <link rel="stylesheet" href="../css/site.css"><link rel="stylesheet" href="../css/work.css"><link rel="stylesheet" href="../kit/board.css"><link rel="stylesheet" href="../css/buck.css">
 <noscript><style>[data-strip],.w-row:has([data-kit]),.guide{display:none!important}</style></noscript>
 <link rel="stylesheet" href="../css/next.css"><link rel="icon" type="image/png" href="../icon.png">
 <link rel="canonical" href="https://tagrawal029.github.io/work/buck.html">
-<meta property="og:type" content="website"><meta property="og:title" content="Buck converter, by Tanush Agrawal"><meta property="og:description" content="How I laid out, soldered and tested a two-layer voltage converter board in my circuits lab at UT Austin."><meta property="og:url" content="https://tagrawal029.github.io/work/buck.html"><meta property="og:image" content="https://tagrawal029.github.io/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="Buck converter, by Tanush Agrawal"><meta property="og:description" content="How I laid out, soldered, and tested a two-layer voltage converter board in my circuits lab at UT Austin."><meta property="og:url" content="https://tagrawal029.github.io/work/buck.html"><meta property="og:image" content="https://tagrawal029.github.io/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="paper buck-page" style="--sheet:#8cc7e8;--text:#231a1c">
 <a class="skip" href="#main">Skip to the story</a>
-<header class="top"><a href="../index.html">Tanush Agrawal</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="../art-music-sports.html">Art, Music &amp; Sports</a><a href="#contact">Contact</a></nav></header>
+<header class="top"><a href="../index.html">Tanush Agrawal</a><nav aria-label="Main"><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="../art-music-sports.html">Art, Music, &amp; Sports</a><a href="#contact">Contact</a></nav></header>
 <main class="w" id="main">
   <div class="w-head">
     <div><h1><img style="--w:231" width="231" height="68" src="../art/buck/title.webp" alt="Buck converter"></h1>
       <p class="say">A circuit board that turns a higher voltage into a lower one, like the converters inside laptops and chargers. I made it in my circuits lab at UT Austin.</p></div>
-    <dl class="facts"><div><dt>When</dt><dd>November 2026, ECE 402H lab</dd></div><div><dt>What I was given</dt><dd>The circuit and the parts list</dd></div><div><dt>What I did</dt><dd>Laid out the two-layer PCB in KiCad, had it fabricated, soldered it and tested it</dd></div></dl>
+    <dl class="facts"><div><dt>When</dt><dd>November 2026, ECE 402H lab</dd></div><div><dt>What I was given</dt><dd>The circuit and the parts list</dd></div><div><dt>What I did</dt><dd>Laid out the two-layer PCB in KiCad, had it fabricated, soldered it, and tested it</dd></div></dl>
   </div>
 
   <div class="w-row" style="margin-top:0">
@@ -37,12 +37,12 @@
   </div>
 
   <div class="w-row">
-    <div class="w-text"><h2>Laying it out</h2><p>The course gave me the circuit. Where everything sits, and how the copper gets from one part to the next, was up to me.</p><p>The traces that carry power are 40 mils wide, about a millimeter. I added labelled test points so there was a place to put a probe for the input, the output, the switches and the current reading.</p></div>
-    <figure class="w-pic"><div class="die"><img src="../art/buck/board-layout.webp" loading="lazy" width="900" height="1019" alt="KiCad layout of the board, with red copper on the front, blue copper on the back and labelled round test points."></div><figcaption>A saved version of my design file; the connectors moved on the board I soldered. Red is copper on the top, blue is copper on the bottom.</figcaption></figure>
+    <div class="w-text"><h2>Laying it out</h2><p>The course gave me the circuit. Where everything sits, and how the copper gets from one part to the next, was up to me.</p><p>The traces that carry power are 40 mils wide, about a millimeter. I added labelled test points so there was a place to put a probe for the input, the output, the switches, and the current reading.</p></div>
+    <figure class="w-pic"><div class="die"><img src="../art/buck/board-layout.webp" loading="lazy" width="900" height="1019" alt="KiCad layout of the board, with red copper on the front, blue copper on the back, and labelled round test points."></div><figcaption>A saved version of my design file; the connectors moved on the board I soldered. Red is copper on the top, blue is copper on the bottom.</figcaption></figure>
   </div>
 
   <div class="w-row">
-    <figure class="w-pic"><div class="die buck-render"><img src="../art/buck/board-render.webp" loading="lazy" width="1200" height="878" alt="3D render of the board with its connectors along one edge, two upright transistors, a large resistor and small chips."></div><figcaption>A 3D render of my saved design file. The coil, L1, is only an outline here.</figcaption></figure>
+    <figure class="w-pic"><div class="die buck-render"><img src="../art/buck/board-render.webp" loading="lazy" width="1200" height="878" alt="3D render of the board with its connectors along one edge, two upright transistors, a large resistor, and small chips."></div><figcaption>A 3D render of my saved design file. The coil, L1, is only an outline here.</figcaption></figure>
     <div class="w-text"><h2>What changed</h2><p>Compare this render with the lab photo at the top. In the saved file, all three green terminals and the round cable connector sit along one edge. On the board I soldered they are in different places.</p><p>So this render and the board you can tap above show one step on the way, not the final board. The drawing on the home page is simplified: only the main parts, lined up so the power runs left to right.</p><div class="guide" data-guide="think"><div class="bubble">Spot the difference: on the real board, one green terminal sits away from the other two.</div></div></div>
   </div>
 
@@ -59,7 +59,7 @@
     <div class="w-text"><h2>A real reading</h2><p>This is from the last stage of testing, on the finished board, switching 50,000 times a second.</p></div>
   </div>
 </main>
-<nav class="next-way" aria-label="More projects"><div class="next-back"><a href="../index.html#buck">Back to the board on the home page</a></div><a class="next-scene" href="odyssey-dojo.html" style="--h:198;--n:15;--x:184;--all:184;--fit:190" data-hold="0:4 6:2 14:2"><span class="next-plate"><span>Next</span><b>Odyssey Dojo</b><span>Punch the bag and see what comes out of it.</span><i></i></span><span class="next-view"><span><img src="../art/next/dojo.webp" alt="Yellow gloves punch a bag until it bursts, the dojo wall breaks and a one-eyed giant stands in front of the sunset." width="480" height="2970" loading="lazy" decoding="async"></span></span></a></nav>
+<nav class="next-way" aria-label="More projects"><div class="next-back"><a href="../index.html#buck">Back to the board on the home page</a></div><a class="next-scene" href="odyssey-dojo.html" style="--h:198;--n:15;--x:184;--all:184;--fit:190" data-hold="0:4 6:2 14:2"><span class="next-plate"><span>Next</span><b>Odyssey Dojo</b><span>Punch the bag and see what comes out of it.</span><i></i></span><span class="next-view"><span><img src="../art/next/dojo.webp" alt="Yellow gloves punch a bag until it bursts, the dojo wall breaks, and a one-eyed giant stands in front of the sunset." width="480" height="2970" loading="lazy" decoding="async"></span></span></a></nav>
 <footer class="foot foot-px sheet paper" id="contact"><div class="foot-in"><div><p>Always happy to talk about building products, startups, or your next hackathon idea. Feel free to reach out!</p><ul class="links"><li><a class="btn" href="mailto:ta26385@my.utexas.edu">ta26385@my.utexas.edu</a></li><li><a class="btn" href="https://www.linkedin.com/in/tanush-agrawal-353058292">LinkedIn</a></li><li><a class="btn" href="https://github.com/tagrawal029">GitHub</a></li></ul></div><div class="foot-pic" aria-hidden="true"><i class="f-star"></i><i class="f-moon"></i><i class="f-letter"></i><i class="f-box"></i><i class="f-flag"></i><i class="f-me"></i></div></div><div class="foot-ground" aria-hidden="true"></div></footer>
 <script type="module">import { mount } from '../kit/board.js'; import { cutEdge } from '../js/paper.js'; import { me } from '../js/guide.js'; import { strip } from '../js/buck-story.js'; strip(document.querySelector('[data-strip]')); mount(document.querySelector('[data-kit]'), { assets: '../art/buck/' }); cutEdge(document.querySelector('.foot'), 5); document.querySelectorAll('[data-guide]').forEach(g => g.prepend(me(g.dataset.guide)));</script>
 <script type="module" src="../js/zoom.js"></script>

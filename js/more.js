@@ -129,7 +129,7 @@ if ($('slides')) {
 }
 if ($('floor')) {
   let to = 0, at = 0, still = 0; addEventListener('piece', e => { to = e.detail; });
-  stage($('floor'), { h: 72, label: 'A painter walking along a gallery floor with an easel, a bench and a plant', draw(px, s) {
+  stage($('floor'), { h: 72, label: 'A painter walking along a gallery floor with an easel, a bench, and a plant', draw(px, s) {
     const w = px.w, m = Math.min(26, w * .12), F = 58; px.clear(); px.at(0, 0).rect(0, F - 6, w, 6, '#174f37').rect(0, F - 6, w, 1, '#3c8d66');
     px.rect(0, F, w, 14, '#a8322c').rect(0, F, w, 8, '#c98d55').rect(0, F, w, 1, '#eec08a').rect(0, F + 8, w, 1, '#8a5a3c'); for (let x = 5; x < w; x += 23) px.rect(x, F + 1, 1, 3, '#a56f3e').rect(x + 11, F + 4, 1, 4, '#a56f3e'); px.rect(0, F + 4, w, 1, '#a56f3e');
     for (let x = 0; x < w; x += 6) px.rect(x, F + 9, 3, 2, '#8a5a3c');
